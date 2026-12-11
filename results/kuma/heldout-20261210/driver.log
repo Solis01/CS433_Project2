@@ -1,0 +1,253 @@
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+prep=5270625
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e0 5270626
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e1-seed433 5270627
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e1-seed434 5270628
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e1-seed435 5270629
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e2-seed433 5270630
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e2-seed434 5270631
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e2-seed435 5270632
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e1b-seed433 5270633
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e1b-seed434 5270634
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e1b-seed435 5270635
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd010-seed433 5270636
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd010-seed434 5270637
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd010-seed435 5270638
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd050-seed433 5270639
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd050-seed434 5270640
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd050-seed435 5270641
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e2b-seed433 5270642
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e2b-seed434 5270643
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+e2b-seed435 5270644
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd010e2b-seed433 5270645
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd010e2b-seed434 5270646
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : kuwang            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+kd010e2b-seed435 5270647

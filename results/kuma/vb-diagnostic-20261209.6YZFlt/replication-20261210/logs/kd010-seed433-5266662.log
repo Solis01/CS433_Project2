@@ -1,0 +1,7 @@
+usage: evaluate.py [-h] --data-dir DATA_DIR --split-dir SPLIT_DIR
+                   [--split {val,test}]
+                   (--checkpoint CHECKPOINT [CHECKPOINT ...] | --checkpoint-dir CHECKPOINT_DIR)
+                   [--expect-checkpoints EXPECT_CHECKPOINTS]
+                   [--weights {ema,raw,both}] [--selection-metrics] --out-dir
+                   OUT_DIR [--baseline-summary BASELINE_SUMMARY] [--smoke]
+evaluate.py: error: the following arguments are required: --split-dir

@@ -1,0 +1,78 @@
+{
+  "baseline_checkpoint": "/scratch/kuwang/CS433-Project/checkpoints/epoch=318-pesq=0.00.ckpt",
+  "max_healthy_drop_db": 0.5,
+  "selected": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-003.ckpt",
+  "selected_weights": "ema",
+  "candidates": [
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-000.ckpt",
+      "weights": "ema",
+      "healthy_change_db": 1.9554623633637096,
+      "pathological_si_sdr_db": 12.992314138975336,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-001.ckpt",
+      "weights": "ema",
+      "healthy_change_db": 2.0071378167814196,
+      "pathological_si_sdr_db": 13.136660231500187,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-002.ckpt",
+      "weights": "ema",
+      "healthy_change_db": 1.9999540064697374,
+      "pathological_si_sdr_db": 13.146145588697966,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-003.ckpt",
+      "weights": "ema",
+      "healthy_change_db": 2.005549574224643,
+      "pathological_si_sdr_db": 13.173389077219024,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-004.ckpt",
+      "weights": "ema",
+      "healthy_change_db": 2.0169994212369424,
+      "pathological_si_sdr_db": 13.159614566380665,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-000.ckpt",
+      "weights": "raw",
+      "healthy_change_db": 1.9410244189427281,
+      "pathological_si_sdr_db": 12.999582286777084,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-001.ckpt",
+      "weights": "raw",
+      "healthy_change_db": 1.995461934188688,
+      "pathological_si_sdr_db": 13.12457282921725,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-002.ckpt",
+      "weights": "raw",
+      "healthy_change_db": 1.9265990466607068,
+      "pathological_si_sdr_db": 13.010291741098778,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-003.ckpt",
+      "weights": "raw",
+      "healthy_change_db": 1.9975328785459023,
+      "pathological_si_sdr_db": 13.13748202802469,
+      "eligible": true
+    },
+    {
+      "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/e1b-seed433/checkpoints/epoch-004.ckpt",
+      "weights": "raw",
+      "healthy_change_db": 2.014494043608517,
+      "pathological_si_sdr_db": 13.167228013220573,
+      "eligible": true
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+[rank: 0] Global seed set to 434
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/lightning_lite/utilities/cloud_io.py:48: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(f, map_location=map_location)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+`Trainer(limit_train_batches=1.0)` was configured so 100% of the batches per epoch will be used..
+`Trainer(limit_val_batches=1.0)` was configured so 100% of the batches will be used..
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [MIG-7cf254c9-51d2-5721-bc3f-38dd3797f777]
+
+  | Name | Type   | Params
+--------------------------------
+0 | dnn  | NCSNpp | 27.3 M
+--------------------------------
+27.3 M    Trainable params
+128       Non-trainable params
+27.3 M    Total params
+109.369   Total estimated model params size (MB)
+SLURM auto-requeueing enabled. Setting signal handlers.
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:224: PossibleUserWarning: The dataloader, train_dataloader, does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` (try 64 which is the number of cpus on this machine) in the `DataLoader` init to improve performance.
+  rank_zero_warn(
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:224: PossibleUserWarning: The dataloader, val_dataloader 0, does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` (try 64 which is the number of cpus on this machine) in the `DataLoader` init to improve performance.
+  rank_zero_warn(
+Running NCSN++ as discriminative backbone
+Training: 0it [00:00, ?it/s]Training:   0%|          | 0/376 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/376 [00:00<?, ?it/s] Epoch 0:   0%|          | 1/376 [00:02<15:28,  2.48s/it]Epoch 0:   0%|          | 1/376 [00:02<15:28,  2.48s/it, loss=83.2, v_num=0, train_loss_step=83.20]Epoch 0:   1%|          | 2/376 [00:03<11:37,  1.86s/it, loss=83.2, v_num=0, train_loss_step=83.20]Epoch 0:   1%|          | 2/376 [00:03<11:46,  1.89s/it, loss=69, v_num=0, train_loss_step=54.80]  Epoch 0:   1%|          | 3/376 [00:05<10:51,  1.75s/it, loss=69, v_num=0, train_loss_step=54.80]Epoch 0:   1%|          | 3/376 [00:05<10:57,  1.76s/it, loss=95.1, v_num=0, train_loss_step=147.0]Epoch 0:   1%|          | 4/376 [00:06<10:07,  1.63s/it, loss=95.1, v_num=0, train_loss_step=147.0]Epoch 0:   1%|          | 4/376 [00:06<10:11,  1.64s/it, loss=84.6, v_num=0, train_loss_step=53.40]Epoch 0:   1%|▏         | 5/376 [00:07<09:27,  1.53s/it, loss=84.6, v_num=0, train_loss_step=53.40]Epoch 0:   1%|▏         | 5/376 [00:07<09:31,  1.54s/it, loss=80.5, v_num=0, train_loss_step=63.80]Epoch 0:   2%|▏         | 6/376 [00:08<09:01,  1.46s/it, loss=80.5, v_num=0, train_loss_step=63.80]Epoch 0:   2%|▏         | 6/376 [00:08<09:04,  1.47s/it, loss=76, v_num=0, train_loss_step=53.50]  Epoch 0:   2%|▏         | 7/376 [00:09<08:42,  1.42s/it, loss=76, v_num=0, train_loss_step=53.50]Epoch 0:   2%|▏         | 7/376 [00:09<08:45,  1.42s/it, loss=74, v_num=0, train_loss_step=61.90]Epoch 0:   2%|▏         | 8/376 [00:11<08:27,  1.38s/it, loss=74, v_num=0, train_loss_step=61.90]Epoch 0:   2%|▏         | 8/376 [00:11<08:30,  1.39s/it, loss=73.7, v_num=0, train_loss_step=71.60]Epoch 0:   2%|▏         | 9/376 [00:12<08:16,  1.35s/it, loss=73.7, v_num=0, train_loss_step=71.60]Epoch 0:   2%|▏         | 9/376 [00:12<08:18,  1.36s/it, loss=72.9, v_num=0, train_loss_step=66.90]Epoch 0:   3%|▎         | 10/376 [00:13<08:06,  1.33s/it, loss=72.9, v_num=0, train_loss_step=66.90]Epoch 0:   3%|▎         | 10/376 [00:13<08:08,  1.33s/it, loss=72.2, v_num=0, train_loss_step=65.40]Epoch 0:   3%|▎         | 11/376 [00:14<07:58,  1.31s/it, loss=72.2, v_num=0, train_loss_step=65.40]Epoch 0:   3%|▎         | 11/376 [00:14<08:00,  1.32s/it, loss=69.6, v_num=0, train_loss_step=44.30]Epoch 0:   3%|▎         | 12/376 [00:15<07:51,  1.30s/it, loss=69.6, v_num=0, train_loss_step=44.30]Epoch 0:   3%|▎         | 12/376 [00:15<07:53,  1.30s/it, loss=70.2, v_num=0, train_loss_step=76.70]Epoch 0:   3%|▎         | 13/376 [00:16<07:45,  1.28s/it, loss=70.2, v_num=0, train_loss_step=76.70]Epoch 0:   3%|▎         | 13/376 [00:16<07:47,  1.29s/it, loss=72.1, v_num=0, train_loss_step=94.00]Epoch 0:   4%|▎         | 14/376 [00:17<07:40,  1.27s/it, loss=72.1, v_num=0, train_loss_step=94.00]Epoch 0:   4%|▎         | 14/376 [00:17<07:41,  1.28s/it, loss=71.3, v_num=0, train_loss_step=61.90]Epoch 0:   4%|▍         | 15/376 [00:18<07:35,  1.26s/it, loss=71.3, v_num=0, train_loss_step=61.90]Epoch 0:   4%|▍         | 15/376 [00:18<07:36,  1.27s/it, loss=71.9, v_num=0, train_loss_step=79.70]Epoch 0:   4%|▍         | 16/376 [00:20<07:31,  1.25s/it, loss=71.9, v_num=0, train_loss_step=79.70]Epoch 0:   4%|▍         | 16/376 [00:20<07:32,  1.26s/it, loss=74.3, v_num=0, train_loss_step=111.0]Epoch 0:   5%|▍         | 17/376 [00:21<07:27,  1.25s/it, loss=74.3, v_num=0, train_loss_step=111.0]Epoch 0:   5%|▍         | 17/376 [00:21<07:28,  1.25s/it, loss=73.7, v_num=0, train_loss_step=64.10]Epoch 0:   5%|▍         | 18/376 [00:22<07:23,  1.24s/it, loss=73.7, v_num=0, train_loss_step=64.10]Epoch 0:   5%|▍         | 18/376 [00:22<07:24,  1.24s/it, loss=72.2, v_num=0, train_loss_step=46.10]Epoch 0:   5%|▌         | 19/376 [00:23<07:20,  1.23s/it, loss=72.2, v_num=0, train_loss_step=46.10]Epoch 0:   5%|▌         | 19/376 [00:23<07:21,  1.24s/it, loss=72.1, v_num=0, train_loss_step=71.50]Epoch 0:   5%|▌         | 20/376 [00:24<07:17,  1.23s/it, loss=72.1, v_num=0, train_loss_step=71.50]Epoch 0:   5%|▌         | 20/376 [00:24<07:18,  1.23s/it, loss=71.4, v_num=0, train_loss_step=56.40]Epoch 0:   6%|▌         | 21/376 [00:25<07:14,  1.22s/it, loss=71.4, v_num=0, train_loss_step=56.40]Epoch 0:   6%|▌         | 21/376 [00:25<07:15,  1.23s/it, loss=70.1, v_num=0, train_loss_step=57.50]Epoch 0:   6%|▌         | 22/376 [00:26<07:11,  1.22s/it, loss=70.1, v_num=0, train_loss_step=57.50]Epoch 0:   6%|▌         | 22/376 [00:26<07:12,  1.22s/it, loss=69.7, v_num=0, train_loss_step=46.60]Epoch 0:   6%|▌         | 23/376 [00:27<07:09,  1.22s/it, loss=69.7, v_num=0, train_loss_step=46.60]Epoch 0:   6%|▌         | 23/376 [00:28<07:09,  1.22s/it, loss=65.1, v_num=0, train_loss_step=55.30]Epoch 0:   6%|▋         | 24/376 [00:29<07:06,  1.21s/it, loss=65.1, v_num=0, train_loss_step=55.30]Epoch 0:   6%|▋         | 24/376 [00:29<07:07,  1.21s/it, loss=66, v_num=0, train_loss_step=72.50]  Epoch 0:   7%|▋         | 25/376 [00:30<07:04,  1.21s/it, loss=66, v_num=0, train_loss_step=72.50]Epoch 0:   7%|▋         | 25/376 [00:30<07:05,  1.21s/it, loss=65.3, v_num=0, train_loss_step=49.50]Epoch 0:   7%|▋         | 26/376 [00:31<07:02,  1.21s/it, loss=65.3, v_num=0, train_loss_step=49.50]Epoch 0:   7%|▋         | 26/376 [00:31<07:02,  1.21s/it, loss=65.5, v_num=0, train_loss_step=57.80]Epoch 0:   7%|▋         | 27/376 [00:32<06:59,  1.20s/it, loss=65.5, v_num=0, train_loss_step=57.80]Epoch 0:   7%|▋         | 27/376 [00:32<07:00,  1.20s/it, loss=67.3, v_num=0, train_loss_step=96.80]Epoch 0:   7%|▋         | 28/376 [00:33<06:57,  1.20s/it, loss=67.3, v_num=0, train_loss_step=96.80]Epoch 0:   7%|▋         | 28/376 [00:33<06:58,  1.20s/it, loss=67.6, v_num=0, train_loss_step=78.90]Epoch 0:   8%|▊         | 29/376 [00:34<06:55,  1.20s/it, loss=67.6, v_num=0, train_loss_step=78.90]Epoch 0:   8%|▊         | 29/376 [00:34<06:56,  1.20s/it, loss=67.7, v_num=0, train_loss_step=67.70]Epoch 0:   8%|▊         | 30/376 [00:35<06:53,  1.20s/it, loss=67.7, v_num=0, train_loss_step=67.70]Epoch 0:   8%|▊         | 30/376 [00:35<06:54,  1.20s/it, loss=67.3, v_num=0, train_loss_step=58.80]slurmstepd: error: *** JOB 5266799 ON kh067 CANCELLED AT 2026-12-10T18:32:48 ***
+bypassing sigterm
+Epoch 0:   8%|▊         | 31/376 [00:36<06:51,  1.19s/it, loss=67.3, v_num=0, train_loss_step=58.80]Epoch 0:   8%|▊         | 31/376 [00:37<06:52,  1.19s/it, loss=67.9, v_num=0, train_loss_step=56.10]Epoch 0:   9%|▊         | 32/376 [00:38<06:49,  1.19s/it, loss=67.9, v_num=0, train_loss_step=56.10]Epoch 0:   9%|▊         | 32/376 [00:38<06:50,  1.19s/it, loss=66.2, v_num=0, train_loss_step=42.60]Epoch 0:   9%|▉         | 33/376 [00:39<06:47,  1.19s/it, loss=66.2, v_num=0, train_loss_step=42.60]Epoch 0:   9%|▉         | 33/376 [00:39<06:48,  1.19s/it, loss=64.2, v_num=0, train_loss_step=53.40]Epoch 0:   9%|▉         | 34/376 [00:40<06:46,  1.19s/it, loss=64.2, v_num=0, train_loss_step=53.40]Epoch 0:   9%|▉         | 34/376 [00:40<06:46,  1.19s/it, loss=63.8, v_num=0, train_loss_step=53.80]Epoch 0:   9%|▉         | 35/376 [00:41<06:44,  1.19s/it, loss=63.8, v_num=0, train_loss_step=53.80]Epoch 0:   9%|▉         | 35/376 [00:41<06:44,  1.19s/it, loss=62.4, v_num=0, train_loss_step=52.40]Epoch 0:  10%|▉         | 36/376 [00:42<06:42,  1.18s/it, loss=62.4, v_num=0, train_loss_step=52.40]Epoch 0:  10%|▉         | 36/376 [00:42<06:43,  1.19s/it, loss=59.5, v_num=0, train_loss_step=53.10]Epoch 0:  10%|▉         | 37/376 [00:43<06:40,  1.18s/it, loss=59.5, v_num=0, train_loss_step=53.10]Epoch 0:  10%|▉         | 37/376 [00:43<06:41,  1.18s/it, loss=58.6, v_num=0, train_loss_step=45.00]Epoch 0:  10%|█         | 38/376 [00:44<06:39,  1.18s/it, loss=58.6, v_num=0, train_loss_step=45.00]Epoch 0:  10%|█         | 38/376 [00:44<06:39,  1.18s/it, loss=59.6, v_num=0, train_loss_step=66.50]Epoch 0:  10%|█         | 39/376 [00:46<06:37,  1.18s/it, loss=59.6, v_num=0, train_loss_step=66.50]Epoch 0:  10%|█         | 39/376 [00:46<06:38,  1.18s/it, loss=58.3, v_num=0, train_loss_step=44.90]Epoch 0:  11%|█         | 40/376 [00:47<06:35,  1.18s/it, loss=58.3, v_num=0, train_loss_step=44.90]Epoch 0:  11%|█         | 40/376 [00:47<06:36,  1.18s/it, loss=59.1, v_num=0, train_loss_step=73.00]Traceback (most recent call last):
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/call.py", line 38, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 624, in _fit_impl
+    self._run(model, ckpt_path=self.ckpt_path)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1061, in _run
+    results = self._run_stage()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1140, in _run_stage
+    self._run_train()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 1163, in _run_train
+    self.fit_loop.run()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loops/fit_loop.py", line 267, in advance
+    self._outputs = self.epoch_loop.run(self._data_fetcher)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loops/loop.py", line 199, in run
+    self.advance(*args, **kwargs)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loops/epoch/training_epoch_loop.py", line 242, in advance
+    self.trainer._logger_connector.update_train_step_metrics()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py", line 144, in update_train_step_metrics
+    self.log_metrics(self.metrics["log"])
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py", line 96, in log_metrics
+    logger.save()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/lightning_utilities/core/rank_zero.py", line 24, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loggers/csv_logs.py", line 207, in save
+    self.experiment.save()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loggers/csv_logs.py", line 87, in save
+    save_hparams_to_yaml(hparams_file, self.hparams)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/core/saving.py", line 379, in save_hparams_to_yaml
+    raise RuntimeError(f"Missing folder: {os.path.dirname(config_yaml)}.")
+RuntimeError: Missing folder: /scratch/kuwang/CS433-Project/e2b-20261210/e2b-seed434/logs/version_0.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/scratch/kuwang/CS433-Project/e2b-20261210/code/scripts/train.py", line 226, in <module>
+    main()
+  File "/scratch/kuwang/CS433-Project/e2b-20261210/code/scripts/train.py", line 218, in main
+    trainer.fit(student)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/trainer.py", line 582, in fit
+    call._call_and_handle_interrupt(
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/trainer/call.py", line 62, in _call_and_handle_interrupt
+    logger.finalize("failed")
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/lightning_utilities/core/rank_zero.py", line 24, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loggers/csv_logs.py", line 215, in finalize
+    self.save()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/lightning_utilities/core/rank_zero.py", line 24, in wrapped_fn
+    return fn(*args, **kwargs)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loggers/csv_logs.py", line 207, in save
+    self.experiment.save()
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/loggers/csv_logs.py", line 87, in save
+    save_hparams_to_yaml(hparams_file, self.hparams)
+  File "/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pytorch_lightning/core/saving.py", line 379, in save_hparams_to_yaml
+    raise RuntimeError(f"Missing folder: {os.path.dirname(config_yaml)}.")
+RuntimeError: Missing folder: /scratch/kuwang/CS433-Project/e2b-20261210/e2b-seed434/logs/version_0.
+Epoch 0:  11%|█         | 40/376 [00:47<06:40,  1.19s/it, loss=59.1, v_num=0, train_loss_step=73.00]

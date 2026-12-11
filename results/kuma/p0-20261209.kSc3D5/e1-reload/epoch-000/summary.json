@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/scratch/kuwang/CS433-Project/p0-20261209.kSc3D5/e1-smoke/checkpoints/epoch-000.ckpt",
+  "split": "val",
+  "split_sha256": "8176241ee29d224fd7cf6e16be2c87e80f773de5d58cf5eefc17ad9301f58dee",
+  "weights": "ema",
+  "smoke": true,
+  "sample": {
+    "filename": "BL06_ENSS_away_30_noise=STR_snr=13.8.wav",
+    "speaker_id": "BL06",
+    "diag_group": "healthy",
+    "noisy_pesqc2": 2.0250954627990723,
+    "noisy_estoi": 0.86321076668959,
+    "noisy_si_sdr": 13.866951296562014,
+    "noisy_fwssnr": 11.966213868487557,
+    "enhanced_pesqc2": 2.6304140090942383,
+    "enhanced_estoi": 0.9110179440556734,
+    "enhanced_si_sdr": 16.806685828258523,
+    "enhanced_fwssnr": 13.56277315490998
+  }
+}

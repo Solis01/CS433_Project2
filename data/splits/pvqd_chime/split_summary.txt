@@ -1,0 +1,39 @@
+seed=433
+
+Speakers / files per split:
+  train  206 speakers   1230 files
+  val     45 speakers    269 files
+  test    45 speakers    264 files
+
+Speakers by diag_group x split:
+split                 train  val  test  All
+diag_group                                 
+MTD                      28    6     6   40
+atrophy                  12    3     3   18
+disorder_unspecified     17    4     4   25
+healthy                  77   16    16  109
+lesion_structural        32    7     7   46
+neurological              7    2     2   11
+other_disorder            7    1     1    9
+paralysis_paresis        26    6     6   38
+All                     206   45    45  296
+
+Speakers by gender x split:
+split   train  val  test  All
+gender                       
+F         138   28    29  195
+M          68   17    16  101
+All       206   45    45  296
+
+Files by diag_group x split:
+split                 train  val  test   All
+diag_group                                  
+MTD                     165   36    36   237
+atrophy                  71   18    18   107
+disorder_unspecified    100   24    24   148
+healthy                 463   96    96   655
+lesion_structural       191   42    42   275
+neurological             42   12    12    66
+other_disorder           42    6     1    49
+paralysis_paresis       156   35    35   226
+All                    1230  269   264  1763

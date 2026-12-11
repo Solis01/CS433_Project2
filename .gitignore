@@ -1,0 +1,19 @@
+# 大文件：权重与音频不进仓库
+checkpoints/
+*.ckpt
+*.pt
+data/archives/
+*.wav
+*.flac
+*.zip
+storm-source.tar.gz
+
+# 杂项
+.DS_Store
+*.bak
+__pycache__/
+*.pyc
+
+# 不需要进仓库的文档
+docs/experiment_design_v1_2026-12-09.md
+docs/group_message_2026-12-04.md

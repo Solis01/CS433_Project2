@@ -1,0 +1,2 @@
+filename,speaker_id,diag_group,noisy_pesqc2,noisy_estoi,noisy_si_sdr,noisy_fwssnr,enhanced_pesqc2,enhanced_estoi,enhanced_si_sdr,enhanced_fwssnr
+BL06_ENSS_away_30_noise=STR_snr=13.8.wav,BL06,healthy,2.0250954627990723,0.86321076668959,13.866951296562014,11.966213868487557,2.6304140090942383,0.9110179440556734,16.806685828258523,13.56277315490998

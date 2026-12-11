@@ -1,0 +1,91 @@
+diff --git a/enhancement.py b/enhancement.py
+index aa91d46..34a5269 100644
+--- a/enhancement.py
++++ b/enhancement.py
+@@ -8,7 +8,6 @@ import torch
+ import os
+ from argparse import ArgumentParser
+ import time
+-from pypapi import events, papi_high as high
+ 
+ from sgmse.backbones.shared import BackboneRegistry
+ from sgmse.data_module import SpecsDataModule
+diff --git a/sgmse/backbones/ncsnpp_utils/op/fused_act.py b/sgmse/backbones/ncsnpp_utils/op/fused_act.py
+index e734e2c..071daee 100755
+--- a/sgmse/backbones/ncsnpp_utils/op/fused_act.py
++++ b/sgmse/backbones/ncsnpp_utils/op/fused_act.py
+@@ -8,13 +8,16 @@ from torch.utils.cpp_extension import load
+ 
+ 
+ module_path = os.path.dirname(__file__)
+-fused = load(
+-    "fused",
+-    sources=[
+-        os.path.join(module_path, "fused_bias_act.cpp"),
+-        os.path.join(module_path, "fused_bias_act_kernel.cu"),
+-    ],
+-)
++if os.environ.get("STORM_NATIVE_OPS") == "1":
++    fused = None
++else:
++    fused = load(
++        "fused",
++        sources=[
++            os.path.join(module_path, "fused_bias_act.cpp"),
++            os.path.join(module_path, "fused_bias_act_kernel.cu"),
++        ],
++    )
+ 
+ 
+ class FusedLeakyReLUFunctionBackward(Function):
+@@ -84,11 +87,11 @@ class FusedLeakyReLU(nn.Module):
+ 
+ 
+ def fused_leaky_relu(input, bias, negative_slope=0.2, scale=2 ** 0.5):
+-    if input.device.type == "cpu":
++    if fused is None or input.device.type == "cpu":
+         rest_dim = [1] * (input.ndim - bias.ndim - 1)
+         return (
+             F.leaky_relu(
+-                input + bias.view(1, bias.shape[0], *rest_dim), negative_slope=0.2
++                input + bias.view(1, bias.shape[0], *rest_dim), negative_slope=negative_slope
+             )
+             * scale
+         )
+diff --git a/sgmse/backbones/ncsnpp_utils/op/upfirdn2d.py b/sgmse/backbones/ncsnpp_utils/op/upfirdn2d.py
+index a4cf05d..017e101 100755
+--- a/sgmse/backbones/ncsnpp_utils/op/upfirdn2d.py
++++ b/sgmse/backbones/ncsnpp_utils/op/upfirdn2d.py
+@@ -7,13 +7,16 @@ from torch.utils.cpp_extension import load
+ 
+ 
+ module_path = os.path.dirname(__file__)
+-upfirdn2d_op = load(
+-    "upfirdn2d",
+-    sources=[
+-        os.path.join(module_path, "upfirdn2d.cpp"),
+-        os.path.join(module_path, "upfirdn2d_kernel.cu"),
+-    ],
+-)
++if os.environ.get("STORM_NATIVE_OPS") == "1":
++    upfirdn2d_op = None
++else:
++    upfirdn2d_op = load(
++        "upfirdn2d",
++        sources=[
++            os.path.join(module_path, "upfirdn2d.cpp"),
++            os.path.join(module_path, "upfirdn2d_kernel.cu"),
++        ],
++    )
+ 
+ 
+ class UpFirDn2dBackward(Function):
+@@ -143,7 +146,7 @@ class UpFirDn2d(Function):
+ 
+ 
+ def upfirdn2d(input, kernel, up=1, down=1, pad=(0, 0)):
+-    if input.device.type == "cpu":
++    if upfirdn2d_op is None or input.device.type == "cpu":
+         out = upfirdn2d_native(
+             input, kernel, up, up, down, down, pad[0], pad[1], pad[0], pad[1]
+         )
