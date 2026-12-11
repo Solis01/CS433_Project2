@@ -1,0 +1,26 @@
+{
+  "data_dir": "/scratch/kuwang/CS433-Project/p0-20261209.kSc3D5/pvqd",
+  "checkpoint": "/scratch/kuwang/CS433-Project/checkpoints/epoch=318-pesq=0.00.ckpt",
+  "run_dir": "/scratch/kuwang/CS433-Project/curriculum-20261211/c2-seed433",
+  "alpha": 0.0,
+  "l2_sp_lambda": 0.0,
+  "healthy_data_dir": "/scratch/kuwang/CS433-Project/vb-train-20261210/dataset",
+  "beta": 1.0,
+  "seed": 433,
+  "lr": 1e-05,
+  "batch_size": 4,
+  "epochs": 5,
+  "num_workers": 2,
+  "ema_decay": 0.99,
+  "curriculum": "/scratch/kuwang/CS433-Project/curriculum-20261211/difficulty_train.csv",
+  "pacing": [
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.0
+  ],
+  "smoke": false,
+  "pretrained_sha256": "9a2613ef9b0dcab5c8c5b2a58897e76535cb5beeb3206e4078e28406ed1b052e",
+  "used_pretrained_ema": true
+}

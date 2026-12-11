@@ -1,0 +1,18 @@
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/lightning_lite/utilities/cloud_io.py:48: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(f, map_location=map_location)
+Running NCSN++ as discriminative backbone
+epoch=318-pesq=0.00.ckpt: scored 1230 utterances in /scratch/kuwang/CS433-Project/curriculum-20261211/e0-train/epoch=318-pesq=0.00
+| 子集 | SNR [-6, -1) dB | SNR [-1, 4) dB | SNR [4, 9) dB | SNR [9, 14) dB | 全部 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| healthy | 6.98 (n=108) | 11.10 (n=110) | 14.61 (n=120) | 17.33 (n=125) | 12.73 (n=463) |
+| pathological | 4.31 (n=202) | 8.30 (n=181) | 11.56 (n=191) | 15.37 (n=193) | 9.84 (n=767) |
+| all | 5.24 (n=310) | 9.36 (n=291) | 12.74 (n=311) | 16.14 (n=318) | 10.93 (n=1230) |
+
+| 池（最容易的前 p） | 条数 | 病理占比 | 平均 SNR (dB) | teacher_si_sdr 下限 |
+| --- | ---: | ---: | ---: | ---: |
+| 0.4 | 492 | 53.0% | 8.79 | 13.26 |
+| 0.6 | 738 | 54.7% | 6.80 | 9.94 |
+| 0.8 | 984 | 58.3% | 5.20 | 5.76 |
+| 1.0 | 1230 | 62.4% | 4.10 | -30.48 |

@@ -9,7 +9,7 @@ REMOTE=/scratch/kuwang/CS433-Project
 SSH="ssh -S /tmp/kuma.sock -o BatchMode=yes"
 for batch in "$@"; do
   rsync -a -e "$SSH" --exclude=code/ --exclude=checkpoints/ --include="*/" \
-    --include="*.json" --include="*.csv" --include="*.log" --include="*.md" --exclude="*" \
+    --include="*.json" --include="*.jsonl" --include="*.csv" --include="*.log" --include="*.md" --exclude="*" \
     "$HOST:$REMOTE/$batch/" "$batch/" || echo "skip $batch (not on server yet)"
 done
 mkdir -p e2b-20261210 combo-20261210 curriculum-20261211

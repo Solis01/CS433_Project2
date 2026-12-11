@@ -10,11 +10,13 @@ Plain fine-tuning (FT) gives the best pathological-speech enhancement; knowledge
 
 **Findings** (PVQD–CHiME test, 3 seeds, configurations locked before the test set was read):
 
-- Fine-tuning raises pathological SI-SDR from 9.12 dB (teacher) to 12.73 dB (+3.61 dB, 95% CI \[+2.72, +4.61\]). Healthy PVQD speakers also improve (+2.09 dB).
+- Fine-tuning raises pathological SI-SDR from 9.12 dB (teacher) to 12.73 dB (+3.61 dB, 95% CI \[+2.72, +4.61\]). Healthy PVQD speakers also improve (+2.09 dB), so the healthy–pathological gap shrinks from 3.62 to 2.10 dB.
 - Every regularised variant (KD on PVQD with α = 0.10, 0.25 or 0.50, L2-SP, healthy KD) scores slightly but significantly below FT on pathological speech.
 - On VoiceBank–DEMAND, FT loses 3.22 dB SI-SDR relative to the teacher. KD on PVQD recovers part of this loss, and more as α grows, but at a matching cost on PVQD.
 - Healthy-speech KD (E2b, β = 1) nearly removes the VoiceBank loss (−0.11 dB vs. teacher) while staying 0.19 dB below FT on pathological speech. It is the best trade-off among the methods tested.
 - On a held-out healthy set (LibriSpeech + WHAM!), all students beat the teacher by about 1.1 dB and the methods differ by at most 0.1 dB (α = 0.50 excepted). The VoiceBank drop therefore reflects a specific noise and recording domain (DEMAND), not a general loss on healthy speech.
+
+A curriculum variant (easy-to-hard training data, added after the main configurations were locked) gave no gain over either FT or E2b.
 
 ## Method
 
@@ -40,6 +42,8 @@ When the student sees PVQD inputs, the teacher is worse than the clean target, s
 
 **Training.** Adam, learning rate 1e-5, batch size 4, 5 epochs (about 1,540 steps), student EMA decay 0.99, seeds 433/434/435 for every method.
 
+**Curriculum (post-lock extension).** Following the project brief's suggestion to introduce harder samples gradually, two further variants reorder the training data. Each PVQD training clip is scored by the teacher's enhanced SI-SDR on it (higher = easier). Epochs 1–5 draw only from the easiest 40% / 60% / 80% / 100% / 100% of clips (492 / 738 / 984 / 1,230 / 1,230). Each epoch first covers its whole pool once and fills the remaining steps by sampling within the pool, so steps, learning rate and EMA match E1 and E2b exactly. **C1** applies this schedule to FT; **C2** applies it to E2b (the healthy KD batches are not reordered).
+
 ## Data and evaluation
 
 The main test is unseen PVQD speakers mixed with CHiME noise; two healthy sets measure what the student keeps outside PVQD.
@@ -49,7 +53,7 @@ The main test is unseen PVQD speakers mixed with CHiME noise; two healthy sets m
 | PVQD–CHiME train | 206 | 1,230 | Supervised training (all methods) |
 | PVQD–CHiME validation | 45 | 269 | Checkpoint and weight (raw/EMA) selection |
 | PVQD–CHiME test | 45 (16 healthy, 29 pathological) | 264 (96 / 168) | Final evaluation, read once |
-| VoiceBank–DEMAND train (minus dev) | 26 | 10,802 | Healthy KD inputs for E2b |
+| VoiceBank–DEMAND train (minus dev) | 26 | 10,802 | Healthy KD inputs for E2b and C2 |
 | VoiceBank–DEMAND dev | 2 (p226, p287) | 770 | β selection |
 | VoiceBank–DEMAND test | 2 (p232, p257) | 824 | Out-of-domain healthy evaluation |
 | LibriSpeech test-clean + WHAM! tt | 40 | 796 | Held-out healthy evaluation (exploratory) |
@@ -58,7 +62,7 @@ PVQD–CHiME mixes each of the 1,763 PVQD utterances once with CHiME noise at SN
 
 **Metrics.** SI-SDR (primary), eSTOI, PESQ (PESQC2) and fwSSNR, scored per utterance against the clean reference and averaged per subset.
 
-**Checkpoint selection.** After each epoch, both raw and EMA weights are scored on all 269 validation clips. The checkpoint with the highest pathological SI-SDR is kept, provided healthy SI-SDR drops by no more than 0.5 dB relative to the teacher. All configurations were locked before the PVQD test set was read; the combination run and the held-out set were added afterwards and are reported as exploratory.
+**Checkpoint selection.** After each epoch, both raw and EMA weights are scored on all 269 validation clips. The checkpoint with the highest pathological SI-SDR is kept, provided healthy SI-SDR drops by no more than 0.5 dB relative to the teacher. All configurations were locked before the PVQD test set was read; the combination run, the held-out set and the curriculum runs were added afterwards and are reported as exploratory.
 
 **Statistics.** Tables report the mean ± standard deviation over the 3 seeds. For PVQD test, differences between methods come with 95% confidence intervals from a speaker-level paired bootstrap (1,000 resamples, seed-averaged per utterance).
 
@@ -80,7 +84,7 @@ FT is best on PVQD, E2b is the only method that also holds VoiceBank, and no met
 | KD α = 0.50 | 11.10 ± 0.08 | 0.708 | 2.48 | 9.50 | 13.96 | −1.63 \[−2.22, −1.10\] |
 | α = 0.10 + β = 1 (exploratory) | 12.45 ± 0.07 | 0.722 | 2.56 | 10.04 | 14.70 | −0.28 \[−0.45, −0.15\] |
 
-Every confidence interval against FT excludes zero on pathological SI-SDR. PESQ and fwSSNR vary more across seeds (fwSSNR std up to 0.43 dB) and do not separate the methods; E2's slightly higher PESQ (2.59) is within that spread. Healthy PVQD speakers improve under every method (about +2 dB over the teacher), so no forgetting is visible inside PVQD. By diagnosis, gains over the teacher are largest for atrophy and paralysis/paresis (about +5 dB) and the method ranking is the same in every group.
+Every confidence interval against FT excludes zero on pathological SI-SDR. PESQ and fwSSNR vary more across seeds (fwSSNR std up to 0.43 dB) and do not separate the methods; E2's slightly higher PESQ (2.59) is within that spread. Healthy PVQD speakers improve under every method (about +2 dB over the teacher), so no forgetting is visible inside PVQD. By diagnosis, gains over the teacher are largest for atrophy and paralysis/paresis (about +5 dB) and FT is the best method in every diagnosis group with more than one test clip.
 
 E2b beats E2 on pathological speech by +0.18 dB \[+0.05, +0.30\]. The combination run is 0.09 dB \[0.05, 0.15\] below E2b, so adding PVQD KD on top of healthy KD only costs PVQD performance.
 
@@ -97,7 +101,7 @@ E2b beats E2 on pathological speech by +0.18 dB \[+0.05, +0.30\]. The combinatio
 | E2b healthy KD β = 1 | **−0.11 ± 0.13** | +1.13 ± 0.03 |
 | α = 0.10 + β = 1 (exploratory) | −0.11 ± 0.13 | +1.11 ± 0.03 |
 
-On VoiceBank, the SI-SDR loss shrinks steadily as α grows, while PVQD performance falls (chart below). The loss is concentrated in SI-SDR: FT's PESQ stays at the teacher's level (3.28 vs. 3.27) and eSTOI drops by only 0.013. E2b removes almost all of the drop, but it trains on VoiceBank's noise and recording conditions, so VoiceBank test only measures unseen speakers for E2b.
+On VoiceBank, the SI-SDR loss shrinks steadily as α grows, while PVQD performance falls (chart below). The loss is concentrated in SI-SDR: FT's PESQ stays at the teacher's level (3.29 vs. 3.27) and eSTOI drops by only 0.012. E2b removes almost all of the drop, but it trains on VoiceBank's noise and recording conditions, so VoiceBank test only measures unseen speakers for E2b.
 
 ![Trade-off between PVQD pathological SI-SDR and VoiceBank retention](figures/kd_tradeoff_en.png)
 
@@ -105,11 +109,28 @@ On VoiceBank, the SI-SDR loss shrinks steadily as α grows, while PVQD performan
 
 On LibriSpeech + WHAM!, every student is about 1.1 dB above the teacher and the methods lie within 0.1 dB of each other, α = 0.50 excepted. E2b has no advantage there.
 
+### Curriculum training (post-lock extension)
+
+Ordering the training data from easy to hard does not improve pathological speech or reduce forgetting; both variants fail the success criteria fixed before the runs.
+
+| SI-SDR (dB), 3 seeds | E1 FT | C1 curriculum FT | E2b β = 1 | C2 curriculum + β = 1 |
+| --- | --: | --: | --: | --: |
+| PVQD pathological | 12.73 ± 0.02 | 12.75 ± 0.01 | 12.54 ± 0.05 | 12.54 ± 0.02 |
+| PVQD healthy | 14.83 ± 0.02 | 14.87 ± 0.01 | 14.74 ± 0.01 | 14.80 ± 0.01 |
+| VoiceBank Δ vs teacher | −3.22 ± 0.16 | −3.40 ± 0.02 | −0.11 ± 0.13 | −0.02 ± 0.05 |
+| LibriSpeech + WHAM! Δ vs teacher | +1.12 ± 0.03 | +1.06 ± 0.02 | +1.13 ± 0.03 | +1.06 ± 0.02 |
+
+- **C1 vs. E1:** pathological +0.02 dB \[−0.01, +0.04\], CI includes zero; VoiceBank is 0.18 dB worse rather than ≥0.5 dB better.
+- **C2 vs. E2b:** pathological −0.01 dB \[−0.04, +0.02\], CI includes zero. VoiceBank is slightly better (−0.02 vs. −0.11 dB), but the gap to FT stays at −0.20 dB \[−0.32, −0.10\].
+- **Minor effects:** healthy PVQD SI-SDR rises slightly but significantly (+0.03 dB for C1, +0.06 dB for C2), C1 gains +0.002 eSTOI on pathological speech, and seed-to-seed spread is smaller. On the held-out set both variants are about 0.06 dB below their non-curriculum counterparts.
+
 ## Discussion and limitations
 
 KD helps only where the teacher is right. On PVQD inputs the teacher's output is worse than the clean target, so pulling the student toward it trades pathological gains for out-of-domain retention, as a regulariser would. At equal VoiceBank retention (about +0.29 dB over FT for both), KD α = 0.10 costs less on PVQD than L2-SP (−0.06 vs. −0.13 dB). KD therefore behaves as a better-targeted regulariser than a pull toward the initial weights, though only one λ was tried. Moving the KD term to healthy inputs (E2b) separates the two goals: the supervised loss drives PVQD adaptation, and the teacher constrains behaviour only on data where it is reliable.
 
 The held-out result narrows what “forgetting” means here. FT loses 3.2 dB on VoiceBank–DEMAND but gains 1.1 dB on LibriSpeech + WHAM!, so the loss is tied to the DEMAND noise and recording conditions, not to healthy speech in general. One possible reason is that WHAM! urban noise (restaurants, cafés, bars) resembles the CHiME noise used for PVQD–CHiME. A second is that the held-out set was mixed with the same SNR range, U\[−6, 14\] dB, as PVQD–CHiME, so the students' adaptation to that SNR distribution may transfer directly. The teacher was also trained on CHiME noise, so noise type alone does not explain why the students beat it; an SNR-binned breakdown would separate the two explanations.
+
+The curriculum likely failed for two reasons. First, all six runs selected the last epoch (EMA weights), which trains on the full data; in a 5-epoch fine-tune, the two full-data epochs at the end seem to wash out the easy-to-hard ordering. Second, the teacher-based difficulty is driven mainly by SNR (5.2 dB in the lowest SNR band vs. 16.1 dB in the highest) rather than pathology (9.8 vs. 12.7 dB for pathological vs. healthy), so the schedule is closer to “high SNR first” than “mild pathology first”. A curriculum built on clinical severity ratings, or one that keeps the easy pool longer, would test the idea more directly.
 
 **Limitations.**
 
@@ -118,13 +139,14 @@ The held-out result narrows what “forgetting” means here. FT loses 3.2 dB on
 - E2b saw VoiceBank training audio, so its VoiceBank result is not out-of-domain in the same sense as for E1 and E2.
 - The teacher's source domain (WSJ0–CHiME3) is under LDC licence and was not available, so retention of the teacher's original ability is measured only indirectly.
 - The VoiceBank drop shows up in SI-SDR but hardly in PESQ or eSTOI; perceptual degradation may be smaller than the SI-SDR numbers suggest.
-- The held-out set has seed-level spread only, without speaker-level confidence intervals. The combination run and the held-out set were added after reading the PVQD test and are exploratory.
+- The held-out set has seed-level spread only, without speaker-level confidence intervals. The combination run, the held-out set and the curriculum runs were added after reading the PVQD test and are exploratory.
 
 ## Conclusion
 
 The answer to the research question is **no**: distillation on pathological speech does not beat plain fine-tuning. Applied to healthy speech, however, KD prevents degradation in other noise domains at a small cost.
 
-1. **Fine-tuning is best for pathological speech.** Pathological SI-SDR rises from 9.12 to 12.73 dB (+3.6 dB). Every KD and regularised variant scores significantly lower.
+1. **Fine-tuning is best for pathological speech.** Pathological SI-SDR rises from 9.12 to 12.73 dB (+3.6 dB). Every KD and regularised variant scores significantly lower. The healthy–pathological gap on PVQD shrinks from 3.62 dB (teacher) to 2.10 dB.
 2. **KD on PVQD is only a trade-off.** Larger α keeps more VoiceBank performance (−3.22 → −1.36 dB) but gives up more PVQD gain (−0.06 → −1.63 dB); it never improves both.
 3. **Healthy-speech KD (E2b) is the recommended setting.** It is only 0.19 dB below FT on pathological speech and keeps VoiceBank almost intact (−0.11 dB vs. −3.22 dB for FT). Adding PVQD KD on top brings no benefit.
-4. **Fine-tuning's forgetting has a clear scope.** It appears on DEMAND-type noise, which differs from the training noise; on a new healthy corpus with CHiME-like noise, all fine-tuned students beat the teacher by about 1.1 dB.
+4. **Fine-tuning's forgetting has a clear scope.** It appears on VoiceBank–DEMAND, whose noise differs from the training noise; on a new healthy corpus with CHiME-like noise, all fine-tuned students beat the teacher by about 1.1 dB.
+5. **Easy-to-hard curriculum training does not help.** Ordering training clips by teacher difficulty changes pathological SI-SDR by less than 0.02 dB for both FT and E2b, with confidence intervals that include zero.

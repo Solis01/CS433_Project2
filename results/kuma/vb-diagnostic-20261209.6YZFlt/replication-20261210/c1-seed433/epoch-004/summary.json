@@ -1,0 +1,42 @@
+{
+  "checkpoint": "/scratch/kuwang/CS433-Project/curriculum-20261211/c1-seed433/checkpoints/epoch-004.ckpt",
+  "split": "test",
+  "external_manifest": "voicebank_demand_test.csv",
+  "split_sha256": "af6674706ea7ac7d585f4e26025f6520b89297f01469bcf92cd37a82151ccde6",
+  "weights": "ema",
+  "smoke": false,
+  "groups": {
+    "all": {
+      "utterances": 824,
+      "speakers": 2,
+      "noisy": {
+        "pesqc2": 2.6926890430809225,
+        "estoi": 0.7867366234911968,
+        "si_sdr": 8.449027061881102,
+        "fwssnr": 10.969500286983344
+      },
+      "enhanced": {
+        "pesqc2": 3.273429895778304,
+        "estoi": 0.8574823462784975,
+        "si_sdr": 10.79095294944533,
+        "fwssnr": 13.834446019706332
+      }
+    },
+    "healthy": {
+      "utterances": 824,
+      "speakers": 2,
+      "noisy": {
+        "pesqc2": 2.6926890430809225,
+        "estoi": 0.7867366234911968,
+        "si_sdr": 8.449027061881102,
+        "fwssnr": 10.969500286983344
+      },
+      "enhanced": {
+        "pesqc2": 3.273429895778304,
+        "estoi": 0.8574823462784975,
+        "si_sdr": 10.79095294944533,
+        "fwssnr": 13.834446019706332
+      }
+    }
+  }
+}
