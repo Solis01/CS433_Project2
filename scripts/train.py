@@ -28,6 +28,10 @@ def parse_args():
     parser.add_argument("--curriculum", type=Path, help="CSV with filename, teacher_si_sdr: train easiest-first (C1/C2)")
     parser.add_argument("--pacing", type=str, default="0.4,0.6,0.8,1.0,1.0",
                         help="With --curriculum: easiest fraction of PVQD train available in each epoch")
+    parser.add_argument("--train-list", type=Path,
+                        help="Augmentation manifest (filename, aug_index) listing every tr/ pair of --data-dir (A1/A2)")
+    parser.add_argument("--steps-per-epoch", type=int,
+                        help="With --train-list: steps per pseudo-epoch; samples drawn without replacement across epochs")
     parser.add_argument("--smoke", action="store_true",
                         help="Run one epoch (all epochs with --curriculum) capped at 10 train batches and 1 validation batch")
     args = parser.parse_args()
@@ -46,6 +50,9 @@ def parse_args():
         if len(args.pacing) != args.epochs or not all(0 < p <= 1 for p in args.pacing) \
                 or args.pacing != sorted(args.pacing) or args.pacing[-1] != 1:
             parser.error("--pacing needs one nondecreasing fraction in (0, 1] per epoch, ending at 1")
+    if bool(args.train_list) != bool(args.steps_per_epoch) or (args.steps_per_epoch or 1) < 1 \
+            or (args.train_list and args.curriculum):
+        parser.error("--train-list and a positive --steps-per-epoch go together, without --curriculum")
     if not math.isfinite(args.lr) or args.lr <= 0 or min(args.epochs, args.batch_size) < 1 or args.num_workers < 0:
         parser.error("Use positive --lr, --epochs and --batch-size, and nonnegative --num-workers")
     return args
@@ -62,11 +69,18 @@ def main():
     args = parse_args()
     args.data_dir = args.data_dir.resolve(strict=True)
     args.checkpoint = args.checkpoint.resolve(strict=True)
-    for folder, expected in (("tr", 1230), ("cv", 269)):
+    train_list = None
+    if args.train_list:
+        import csv
+        with args.train_list.resolve(strict=True).open(newline="", encoding="utf-8") as stream:
+            train_list = {row["filename"]: int(row["aug_index"]) for row in csv.DictReader(stream)}
+    for folder, expected in (("tr", len(train_list) if train_list else 1230), ("cv", 269)):
         clean = {p.name for p in (args.data_dir / folder / "clean").glob("*.wav") if p.is_file()}
         noisy = {p.name for p in (args.data_dir / folder / "noisy").glob("*.wav") if p.is_file()}
         if clean != noisy or len(clean) != expected:
             raise ValueError(f"{folder}: expected {expected} valid, same-name clean/noisy pairs")
+        if folder == "tr" and train_list and clean != set(train_list):
+            raise ValueError("--train-list must list exactly the tr/ pairs of --data-dir")
     if args.healthy_data_dir:
         args.healthy_data_dir = args.healthy_data_dir.resolve(strict=True)
         clean = {p.name for p in (args.healthy_data_dir / "tr" / "clean").glob("*.wav")}
@@ -150,14 +164,33 @@ def main():
             return total
 
         def train_dataloader(self):
-            if not self.curriculum:
+            if not (self.curriculum or self.train_list):
                 return super().train_dataloader()
             from torch.utils.data import DataLoader
 
             train_set = self.data_module.train_set
+            dm = self.data_module
             names = [Path(f).name for f in train_set.clean_files]
             if names != [Path(f).name for f in train_set.noisy_files]:
                 raise ValueError("PVQD train clean/noisy files are not aligned")
+            if self.train_list:
+                # One seeded stream of back-to-back permutations, cut into pseudo-epochs:
+                # no replacement within a pass, and the next pass continues across epoch boundaries.
+                size = self.steps_per_epoch * dm.batch_size
+                end = (self.current_epoch + 1) * size
+                generator = torch.Generator().manual_seed(self.sample_seed)
+                stream = []
+                while len(stream) < end:
+                    stream += torch.randperm(len(names), generator=generator).tolist()
+                order = stream[end - size:end]
+                stats = dict(epoch=self.current_epoch, samples=len(order), unique=len(set(order)),
+                             original=sum(self.train_list[names[i]] == 0 for i in order),
+                             first=[names[i] for i in order[:8]])
+                print("train_list", json.dumps(stats), flush=True)
+                with open(self.sample_log, "a") as stream_log:
+                    stream_log.write(json.dumps(stats) + "\n")
+                return DataLoader(train_set, batch_size=dm.batch_size, sampler=order,
+                                  num_workers=dm.num_workers, pin_memory=dm.gpu)
             scores = [self.curriculum[n] for n in names]
             epoch = self.current_epoch
             # Easiest first: highest Teacher SI-SDR. Ties broken by filename so the order is reproducible.
@@ -177,7 +210,6 @@ def main():
             print("curriculum", json.dumps(stats), flush=True)
             with open(self.curriculum_log, "a") as stream:
                 stream.write(json.dumps(stats) + "\n")
-            dm = self.data_module
             return DataLoader(train_set, batch_size=dm.batch_size, sampler=order,
                               num_workers=dm.num_workers, pin_memory=dm.gpu)
 
@@ -242,6 +274,10 @@ def main():
     student.pacing = args.pacing
     student.curriculum_seed = args.seed
     student.curriculum_log = args.run_dir / "curriculum.jsonl"
+    student.train_list = train_list
+    student.steps_per_epoch = args.steps_per_epoch
+    student.sample_seed = args.seed
+    student.sample_log = args.run_dir / "train_list.jsonl"
 
     args.run_dir.mkdir(parents=True, exist_ok=False)
     with args.checkpoint.open("rb") as source:
@@ -269,7 +305,7 @@ def main():
         log_every_n_steps=1 if args.smoke else 10,
         logger=CSVLogger(str(args.run_dir), name="logs"),
         callbacks=[checkpoint],
-        **({"reload_dataloaders_every_n_epochs": 1} if args.curriculum else {}),
+        **({"reload_dataloaders_every_n_epochs": 1} if args.curriculum or args.train_list else {}),
     )
     trainer.fit(student)
     if not list((args.run_dir / "checkpoints").glob("*.ckpt")):

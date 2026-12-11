@@ -1,0 +1,22 @@
+{
+  "data_dir": "/scratch/kuwang/CS433-Project/augment-20261211",
+  "checkpoint": "/scratch/kuwang/CS433-Project/checkpoints/epoch=318-pesq=0.00.ckpt",
+  "run_dir": "/scratch/kuwang/CS433-Project/augment-20261211/a1-seed434",
+  "alpha": 0.0,
+  "l2_sp_lambda": 0.0,
+  "healthy_data_dir": null,
+  "beta": 0.0,
+  "seed": 434,
+  "lr": 1e-05,
+  "batch_size": 4,
+  "epochs": 5,
+  "num_workers": 2,
+  "ema_decay": 0.99,
+  "curriculum": null,
+  "pacing": "0.4,0.6,0.8,1.0,1.0",
+  "train_list": "/scratch/kuwang/CS433-Project/augment-20261211/augment.csv",
+  "steps_per_epoch": 308,
+  "smoke": false,
+  "pretrained_sha256": "9a2613ef9b0dcab5c8c5b2a58897e76535cb5beeb3206e4078e28406ed1b052e",
+  "used_pretrained_ema": true
+}

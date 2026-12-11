@@ -1,0 +1,25 @@
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+/home/kuwang/CS433-Project/storm/.venv/lib64/python3.9/site-packages/lightning_lite/utilities/cloud_io.py:48: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(f, map_location=map_location)
+Running NCSN++ as discriminative backbone
+epoch-000.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/ema/epoch-000
+Running NCSN++ as discriminative backbone
+epoch-001.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/ema/epoch-001
+Running NCSN++ as discriminative backbone
+epoch-002.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/ema/epoch-002
+Running NCSN++ as discriminative backbone
+epoch-003.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/ema/epoch-003
+Running NCSN++ as discriminative backbone
+epoch-004.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/ema/epoch-004
+Running NCSN++ as discriminative backbone
+epoch-000.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/raw/epoch-000
+Running NCSN++ as discriminative backbone
+epoch-001.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/raw/epoch-001
+Running NCSN++ as discriminative backbone
+epoch-002.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/raw/epoch-002
+Running NCSN++ as discriminative backbone
+epoch-003.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/raw/epoch-003
+Running NCSN++ as discriminative backbone
+epoch-004.ckpt: scored 269 utterances in /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433-val/raw/epoch-004
+Selected checkpoint: /scratch/kuwang/CS433-Project/augment-20261211/a1long-seed433/checkpoints/epoch-004.ckpt (ema)

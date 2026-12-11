@@ -18,6 +18,12 @@ Plain fine-tuning (FT) gives the best pathological-speech enhancement; knowledge
 
 A curriculum variant (easy-to-hard training data, added after the main configurations were locked) gave no gain over either FT or E2b.
 
+Noise augmentation (three extra CHiME mixes per training utterance, also added after locking) did not help either: pathological SI-SDR changed by at most +0.02 dB, and the healthy–pathological gap did not shrink.
+
+## Related work
+
+In speech enhancement, knowledge distillation is mostly used for compression: a large teacher is distilled into a much smaller student. Gholami et al. \[2\] distil a 1.83M-parameter CMGAN into students down to 0.09M parameters, using the teacher's outputs on latent-mixup samples as pseudo-labels. Our setting differs: the student has the teacher's size, and KD constrains domain adaptation rather than model size. E2b shares their key idea, since the teacher supplies targets for inputs that have no clean reference (healthy VoiceBank speech here). Hou et al. \[1\] study data augmentation for Parkinson's speech enhancement with the same CR model and CHiME3 noise. They find noise augmentation gives the largest and most consistent gains, but the neurotypical–pathological gap persists. We test noise augmentation as a post-lock extension.
+
 ## Method
 
 All methods fine-tune the same pretrained model and differ only in the loss. Teacher and student share one architecture: the predictive NCSN++M U-Net of StoRM in denoiser-only mode (the “CR” model), trained on WSJ0–CHiME3 and provided by the supervisor. The student is initialised from the teacher's EMA weights; the teacher stays frozen and outside the student's optimiser and EMA.
@@ -44,6 +50,8 @@ When the student sees PVQD inputs, the teacher is worse than the clean target, s
 
 **Curriculum (post-lock extension).** Following the project brief's suggestion to introduce harder samples gradually, two further variants reorder the training data. Each PVQD training clip is scored by the teacher's enhanced SI-SDR on it (higher = easier). Epochs 1–5 draw only from the easiest 40% / 60% / 80% / 100% / 100% of clips (492 / 738 / 984 / 1,230 / 1,230). Each epoch first covers its whole pool once and fills the remaining steps by sampling within the pool, so steps, learning rate and EMA match E1 and E2b exactly. **C1** applies this schedule to FT; **C2** applies it to E2b (the healthy KD batches are not reordered).
 
+**Noise augmentation (post-lock extension).** Following Hou et al. \[1\], each of the 1,230 training utterances receives three extra noisy versions (4,920 pairs, the 400% setting). Noise type is drawn uniformly from BUS/CAF/PED/STR and SNR from U\[−6, 14\] dB, following the StoRM mixing procedure. The original CHiME3 background recordings and mixing script were not available on our cluster, so noise segments were recovered as noisy − clean residuals from the PVQD training set (1,157 segments of 0.8–5.4 s, never an utterance's own noise). **A1** applies this to FT and **A2** to E2b (healthy KD batches unchanged). Total steps stay equal to E1 and E2b (five 308-step pseudo-epochs), so the comparison isolates noise variety from training length. One exploratory run, A1-long (seed 433), trains five full epochs on the augmented set (about 6,150 steps).
+
 ## Data and evaluation
 
 The main test is unseen PVQD speakers mixed with CHiME noise; two healthy sets measure what the student keeps outside PVQD.
@@ -62,7 +70,7 @@ PVQD–CHiME mixes each of the 1,763 PVQD utterances once with CHiME noise at SN
 
 **Metrics.** SI-SDR (primary), eSTOI, PESQ (PESQC2) and fwSSNR, scored per utterance against the clean reference and averaged per subset.
 
-**Checkpoint selection.** After each epoch, both raw and EMA weights are scored on all 269 validation clips. The checkpoint with the highest pathological SI-SDR is kept, provided healthy SI-SDR drops by no more than 0.5 dB relative to the teacher. All configurations were locked before the PVQD test set was read; the combination run, the held-out set and the curriculum runs were added afterwards and are reported as exploratory.
+**Checkpoint selection.** After each epoch, both raw and EMA weights are scored on all 269 validation clips. The checkpoint with the highest pathological SI-SDR is kept, provided healthy SI-SDR drops by no more than 0.5 dB relative to the teacher. All configurations were locked before the PVQD test set was read; the combination run, the held-out set, the curriculum runs and the noise-augmentation runs were added afterwards and are reported as exploratory.
 
 **Statistics.** Tables report the mean ± standard deviation over the 3 seeds. For PVQD test, differences between methods come with 95% confidence intervals from a speaker-level paired bootstrap (1,000 resamples, seed-averaged per utterance).
 
@@ -105,8 +113,6 @@ On VoiceBank, the SI-SDR loss shrinks steadily as α grows, while PVQD performan
 
 ![Trade-off between PVQD pathological SI-SDR and VoiceBank retention](figures/kd_tradeoff_en.png)
 
-*PVQD–CHiME test and VoiceBank–DEMAND test, 3 seeds per method (test\_summary.md, all\_methods\_summary.md)*
-
 On LibriSpeech + WHAM!, every student is about 1.1 dB above the teacher and the methods lie within 0.1 dB of each other, α = 0.50 excepted. E2b has no advantage there.
 
 ### Curriculum training (post-lock extension)
@@ -124,6 +130,23 @@ Ordering the training data from easy to hard does not improve pathological speec
 - **C2 vs. E2b:** pathological −0.01 dB \[−0.04, +0.02\], CI includes zero. VoiceBank is slightly better (−0.02 vs. −0.11 dB), but the gap to FT stays at −0.20 dB \[−0.32, −0.10\].
 - **Minor effects:** healthy PVQD SI-SDR rises slightly but significantly (+0.03 dB for C1, +0.06 dB for C2), C1 gains +0.002 eSTOI on pathological speech, and seed-to-seed spread is smaller. On the held-out set both variants are about 0.06 dB below their non-curriculum counterparts.
 
+### Noise augmentation (post-lock extension)
+
+Three extra noise mixes per training utterance do not improve pathological speech; both variants fail the pre-registered criteria.
+
+| SI-SDR (dB), 3 seeds | E1 FT | A1 FT + aug. | E2b β = 1 | A2 β = 1 + aug. |
+| --- | --: | --: | --: | --: |
+| PVQD pathological | 12.73 ± 0.02 | 12.74 ± 0.02 | 12.54 ± 0.05 | 12.57 ± 0.01 |
+| PVQD healthy | 14.83 ± 0.02 | 14.90 ± 0.01 | 14.74 ± 0.01 | 14.82 ± 0.01 |
+| Healthy − pathological gap (teacher 3.62) | 2.10 | 2.16 | 2.20 | 2.25 |
+| VoiceBank Δ vs teacher | −3.22 ± 0.16 | −3.24 ± 0.09 | −0.11 ± 0.13 | −0.03 ± 0.00 |
+| LibriSpeech + WHAM! Δ vs teacher | +1.12 ± 0.03 | +1.10 ± 0.03 | +1.13 ± 0.03 | +1.14 ± 0.01 |
+
+- **A1 vs. E1:** pathological +0.01 dB \[−0.02, +0.04\], CI includes zero.
+- **A2 vs. E2b:** pathological +0.02 dB \[−0.01, +0.05\], CI includes zero; VoiceBank holds (−0.03 vs. −0.11 dB). A2 still trails FT by 0.16 dB \[0.08, 0.28\].
+- **Where the small gains go:** healthy speech improves slightly (A1 +0.07 dB \[+0.01, +0.14\]), mostly at low SNR (−6 to 4 dB). Pathological speech changes by −0.03 to +0.04 dB in every SNR band, so the healthy–pathological gap widens slightly. A1 gains +0.002 eSTOI on pathological speech (CI just excludes zero). VoiceBank and the held-out set are unchanged, so there is no sign of gains on CHiME noise at the cost of other domains.
+- **A1-long (exploratory, one seed):** four times the training raises pathological SI-SDR by 0.13 dB and healthy by 0.26 dB over the same-seed E1, but VoiceBank worsens (−3.66 vs. −3.39 dB) and the held-out gain drops (+0.89 vs. +1.09 dB). Longer training moves the model further toward PVQD/CHiME at the cost of other domains.
+
 ## Discussion and limitations
 
 KD helps only where the teacher is right. On PVQD inputs the teacher's output is worse than the clean target, so pulling the student toward it trades pathological gains for out-of-domain retention, as a regulariser would. At equal VoiceBank retention (about +0.29 dB over FT for both), KD α = 0.10 costs less on PVQD than L2-SP (−0.06 vs. −0.13 dB). KD therefore behaves as a better-targeted regulariser than a pull toward the initial weights, though only one λ was tried. Moving the KD term to healthy inputs (E2b) separates the two goals: the supervised loss drives PVQD adaptation, and the teacher constrains behaviour only on data where it is reliable.
@@ -132,6 +155,8 @@ The held-out result narrows what “forgetting” means here. FT loses 3.2 dB on
 
 The curriculum likely failed for two reasons. First, all six runs selected the last epoch (EMA weights), which trains on the full data; in a 5-epoch fine-tune, the two full-data epochs at the end seem to wash out the easy-to-hard ordering. Second, the teacher-based difficulty is driven mainly by SNR (5.2 dB in the lowest SNR band vs. 16.1 dB in the highest) rather than pathology (9.8 vs. 12.7 dB for pathological vs. healthy), so the schedule is closer to “high SNR first” than “mild pathology first”. A curriculum built on clinical severity ratings, or one that keeps the easy pool longer, would test the idea more directly.
 
+Noise augmentation at a fixed step budget did not help pathological speech, and its small gains went to healthy speakers. This points to the speech itself, not noise variety, as the source of the healthy–pathological gap, consistent with Hou et al. \[1\], who also find that the gap persists after augmentation. Two caveats limit this conclusion. Our noise pool is 1,157 short residual segments recombined from the training set, not the full CHiME3 background recordings used in \[1\], so the augmentation adds less noise diversity than the original method. And the PVQD test set uses CHiME noise likely cut from the same recordings, so any PVQD gain from augmentation could partly reflect noise familiarity.
+
 **Limitations.**
 
 - PVQD train and test likely share CHiME noise recordings, and all speakers read the same six sentences. The PVQD results measure generalisation to new speakers, not to new noise or text.
@@ -139,7 +164,7 @@ The curriculum likely failed for two reasons. First, all six runs selected the l
 - E2b saw VoiceBank training audio, so its VoiceBank result is not out-of-domain in the same sense as for E1 and E2.
 - The teacher's source domain (WSJ0–CHiME3) is under LDC licence and was not available, so retention of the teacher's original ability is measured only indirectly.
 - The VoiceBank drop shows up in SI-SDR but hardly in PESQ or eSTOI; perceptual degradation may be smaller than the SI-SDR numbers suggest.
-- The held-out set has seed-level spread only, without speaker-level confidence intervals. The combination run, the held-out set and the curriculum runs were added after reading the PVQD test and are exploratory.
+- The held-out set has seed-level spread only, without speaker-level confidence intervals. The combination run, the held-out set, the curriculum runs and the noise-augmentation runs were added after reading the PVQD test and are exploratory.
 
 ## Conclusion
 
@@ -150,3 +175,9 @@ The answer to the research question is **no**: distillation on pathological spee
 3. **Healthy-speech KD (E2b) is the recommended setting.** It is only 0.19 dB below FT on pathological speech and keeps VoiceBank almost intact (−0.11 dB vs. −3.22 dB for FT). Adding PVQD KD on top brings no benefit.
 4. **Fine-tuning's forgetting has a clear scope.** It appears on VoiceBank–DEMAND, whose noise differs from the training noise; on a new healthy corpus with CHiME-like noise, all fine-tuned students beat the teacher by about 1.1 dB.
 5. **Easy-to-hard curriculum training does not help.** Ordering training clips by teacher difficulty changes pathological SI-SDR by less than 0.02 dB for both FT and E2b, with confidence intervals that include zero.
+6. **Noise augmentation does not close the gap.** Three extra noise mixes per utterance change pathological SI-SDR by at most +0.02 dB for FT and E2b; the small gains go to healthy speakers, so the remaining gap appears to come from the pathological speech itself.
+
+## References
+
+1. M. Hou, E. Hermann, I. Kodrasi, “Data Augmentation for Pathological Speech Enhancement,” EUSIPCO 2026. [arXiv:2602.14671](https://arxiv.org/abs/2602.14671)
+2. B. Gholami, M. El-Khamy, K. Song, “Knowledge Distillation for Tiny Speech Enhancement with Latent Feature Augmentation,” Interspeech 2024, pp. 652–656. [ISCA archive](https://www.isca-archive.org/interspeech_2024/gholami24_interspeech.html)
