@@ -1,0 +1,17 @@
+speaker_id,status,gender,diag_group,n_clips
+BL14,healthy,M,healthy,6
+LA9022,healthy,M,healthy,6
+SJ5017,healthy,M,healthy,6
+SJ5019,healthy,M,healthy,6
+SJ5003,healthy,F,healthy,6
+Sj30006,healthy,F,healthy,6
+Sj4004,healthy,F,healthy,6
+Sj5001,healthy,F,healthy,6
+NYU1023,pathological,M,lesion_structural,6
+PT048,pathological,M,paralysis_paresis,6
+PT061,pathological,M,atrophy,6
+PT087,pathological,M,paralysis_paresis,6
+LA7008,pathological,F,disorder_unspecified,6
+LA8001,pathological,F,disorder_unspecified,6
+NYU1007,pathological,F,lesion_structural,6
+PT027,pathological,F,paralysis_paresis,6

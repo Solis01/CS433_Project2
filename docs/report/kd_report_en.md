@@ -96,6 +96,27 @@ Every confidence interval against FT excludes zero on pathological SI-SDR. PESQ 
 
 E2b beats E2 on pathological speech by +0.18 dB \[+0.05, +0.30\]. The combination run is 0.09 dB \[0.05, 0.15\] below E2b, so adding PVQD KD on top of healthy KD only costs PVQD performance.
 
+### Balanced 16-speaker subset
+
+To compare healthy and pathological speakers with gender balanced, we also report a 16-speaker subset of the test split: 4 healthy male, 4 healthy female, 4 pathological male and 4 pathological female speakers, 6 clips each (96 clips). The test split has only 4 healthy male speakers, so each cell has 4 speakers rather than 5. Within each cell, speakers with all 6 clips were sorted by id and 4 were drawn with seed 433. The list is in `results/analysis/balanced16/balanced16_speakers.csv` and is shared with the MoE part so both use the same speakers. No model was retrained: the same checkpoints' per-utterance scores were re-aggregated (`scripts/analysis/balanced16.py`).
+
+| Method | Healthy SI-SDR | Pathological SI-SDR | Gap H−P | Δ pathological vs reference [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| E0 Teacher | 11.38 | 7.06 | 4.32 | −5.08 [−7.85, −2.47] vs FT |
+| E1 FT | 14.10 | 12.14 | 1.96 | reference |
+| E2 KD α=0.25 | 13.81 | 11.55 | 2.26 | −0.59 [−0.93, −0.26] vs FT |
+| KD α=0.10 | 14.03 | 12.02 | 2.01 | −0.12 [−0.20, −0.05] vs FT |
+| KD α=0.50 | 12.93 | 9.57 | 3.37 | −2.57 [−4.38, −1.09] vs FT |
+| E1b L2-SP | 13.94 | 12.00 | 1.94 | −0.14 [−0.21, −0.09] vs FT |
+| E2b healthy KD β=1 | 13.97 | 11.90 | 2.07 | −0.24 [−0.51, −0.02] vs FT |
+| α=0.10+β=1 (exploratory) | 13.94 | 11.73 | 2.21 | −0.42 [−0.82, −0.10] vs FT |
+| C1 FT+curriculum (exploratory) | 14.13 | 12.18 | 1.96 | +0.04 [−0.02, +0.08] vs FT |
+| A1 FT+noise aug (exploratory) | 14.22 | 12.17 | 2.05 | +0.03 [−0.02, +0.08] vs FT |
+| C2 E2b+curriculum (exploratory) | 14.04 | 11.88 | 2.16 | −0.02 [−0.08, +0.04] vs E2b |
+| A2 E2b+noise aug (exploratory) | 14.11 | 11.93 | 2.18 | +0.03 [−0.05, +0.07] vs E2b |
+
+The conclusions do not change. FT is still the best on pathological speech, every KD variant stays below FT with a CI that excludes zero, and curriculum and noise augmentation remain indistinguishable from their base methods. The teacher's gap is larger on this subset (4.32 vs. 3.62 dB on the full test set) and FT shrinks it to 1.96 dB. With only 8 speakers per group, however, the gap CIs are wide (FT: [−0.88, 4.82] dB), so this subset is a balance check and does not replace the 45-speaker results.
+
 ### Healthy speech outside PVQD
 
 | Method | VoiceBank–DEMAND SI-SDR Δ vs teacher (dB) | LibriSpeech + WHAM! SI-SDR Δ vs teacher (dB) |

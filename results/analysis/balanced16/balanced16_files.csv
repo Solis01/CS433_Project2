@@ -1,0 +1,97 @@
+filename,speaker_id,diagnosis,diag_group,gender
+BL14_ENSS_away_83_noise=PED_snr=9.9.wav,BL14,,healthy,M
+BL14_ENSS_blue_84_noise=BUS_snr=2.9.wav,BL14,,healthy,M
+BL14_ENSS_eggs_77_noise=STR_snr=3.8.wav,BL14,,healthy,M
+BL14_ENSS_hit_85_noise=BUS_snr=-1.8.wav,BL14,,healthy,M
+BL14_ENSS_lemon_79_noise=BUS_snr=2.6.wav,BL14,,healthy,M
+BL14_ENSS_peak_80_noise=STR_snr=11.8.wav,BL14,,healthy,M
+LA7008_ENSS_away_207_noise=CAF_snr=7.4.wav,LA7008,Y,disorder_unspecified,F
+LA7008_ENSS_blue_208_noise=STR_snr=-0.4.wav,LA7008,Y,disorder_unspecified,F
+LA7008_ENSS_eggs_209_noise=STR_snr=-5.6.wav,LA7008,Y,disorder_unspecified,F
+LA7008_ENSS_hit_224_noise=BUS_snr=7.4.wav,LA7008,Y,disorder_unspecified,F
+LA7008_ENSS_lemon_226_noise=STR_snr=5.3.wav,LA7008,Y,disorder_unspecified,F
+LA7008_ENSS_peak_212_noise=PED_snr=-5.1.wav,LA7008,Y,disorder_unspecified,F
+LA8001_ENSS_away_230_noise=BUS_snr=9.4.wav,LA8001,Y,disorder_unspecified,F
+LA8001_ENSS_blue_237_noise=CAF_snr=5.4.wav,LA8001,Y,disorder_unspecified,F
+LA8001_ENSS_eggs_238_noise=PED_snr=11.5.wav,LA8001,Y,disorder_unspecified,F
+LA8001_ENSS_hit_232_noise=BUS_snr=-4.7.wav,LA8001,Y,disorder_unspecified,F
+LA8001_ENSS_lemon_234_noise=PED_snr=-1.2.wav,LA8001,Y,disorder_unspecified,F
+LA8001_ENSS_peak_233_noise=BUS_snr=5.3.wav,LA8001,Y,disorder_unspecified,F
+LA9022_ENSS_away_361_noise=PED_snr=-3.2.wav,LA9022,N,healthy,M
+LA9022_ENSS_blue_362_noise=PED_snr=9.4.wav,LA9022,N,healthy,M
+LA9022_ENSS_eggs_363_noise=STR_snr=13.3.wav,LA9022,N,healthy,M
+LA9022_ENSS_hit_369_noise=BUS_snr=6.0.wav,LA9022,N,healthy,M
+LA9022_ENSS_lemon_365_noise=STR_snr=-2.4.wav,LA9022,N,healthy,M
+LA9022_ENSS_peak_370_noise=PED_snr=13.1.wav,LA9022,N,healthy,M
+NYU1007_ENSS_away_435_noise=STR_snr=-1.0.wav,NYU1007,Vocal Fold Scar,lesion_structural,F
+NYU1007_ENSS_blue_436_noise=BUS_snr=-3.1.wav,NYU1007,Vocal Fold Scar,lesion_structural,F
+NYU1007_ENSS_eggs_437_noise=PED_snr=12.3.wav,NYU1007,Vocal Fold Scar,lesion_structural,F
+NYU1007_ENSS_hit_438_noise=STR_snr=1.3.wav,NYU1007,Vocal Fold Scar,lesion_structural,F
+NYU1007_ENSS_lemon_439_noise=PED_snr=8.9.wav,NYU1007,Vocal Fold Scar,lesion_structural,F
+NYU1007_ENSS_peak_440_noise=PED_snr=0.4.wav,NYU1007,Vocal Fold Scar,lesion_structural,F
+NYU1023_ENSS_away_527_noise=PED_snr=12.4.wav,NYU1023,Vfpaolyp,lesion_structural,M
+NYU1023_ENSS_blue_523_noise=STR_snr=-3.4.wav,NYU1023,Vfpaolyp,lesion_structural,M
+NYU1023_ENSS_eggs_532_noise=STR_snr=-2.0.wav,NYU1023,Vfpaolyp,lesion_structural,M
+NYU1023_ENSS_hit_535_noise=CAF_snr=0.1.wav,NYU1023,Vfpaolyp,lesion_structural,M
+NYU1023_ENSS_lemon_533_noise=PED_snr=7.1.wav,NYU1023,Vfpaolyp,lesion_structural,M
+NYU1023_ENSS_peak_528_noise=PED_snr=13.2.wav,NYU1023,Vfpaolyp,lesion_structural,M
+PT027_ENSS_away_720_noise=PED_snr=-5.6.wav,PT027,Unilateral VF paralysis,paralysis_paresis,F
+PT027_ENSS_blue_721_noise=PED_snr=6.4.wav,PT027,Unilateral VF paralysis,paralysis_paresis,F
+PT027_ENSS_eggs_722_noise=PED_snr=10.4.wav,PT027,Unilateral VF paralysis,paralysis_paresis,F
+PT027_ENSS_hit_723_noise=BUS_snr=8.2.wav,PT027,Unilateral VF paralysis,paralysis_paresis,F
+PT027_ENSS_lemon_724_noise=STR_snr=12.3.wav,PT027,Unilateral VF paralysis,paralysis_paresis,F
+PT027_ENSS_peak_725_noise=CAF_snr=9.8.wav,PT027,Unilateral VF paralysis,paralysis_paresis,F
+PT048_ENSS_away_840_noise=CAF_snr=9.1.wav,PT048,Unilateral VF paralysis,paralysis_paresis,M
+PT048_ENSS_blue_841_noise=BUS_snr=0.9.wav,PT048,Unilateral VF paralysis,paralysis_paresis,M
+PT048_ENSS_eggs_842_noise=STR_snr=9.1.wav,PT048,Unilateral VF paralysis,paralysis_paresis,M
+PT048_ENSS_hit_843_noise=STR_snr=11.6.wav,PT048,Unilateral VF paralysis,paralysis_paresis,M
+PT048_ENSS_lemon_844_noise=BUS_snr=-2.0.wav,PT048,Unilateral VF paralysis,paralysis_paresis,M
+PT048_ENSS_peak_848_noise=BUS_snr=13.5.wav,PT048,Unilateral VF paralysis,paralysis_paresis,M
+PT061_ENSS_away_911_noise=STR_snr=-3.1.wav,PT061,Atrophy,atrophy,M
+PT061_ENSS_blue_913_noise=BUS_snr=6.6.wav,PT061,Atrophy,atrophy,M
+PT061_ENSS_eggs_914_noise=BUS_snr=-3.2.wav,PT061,Atrophy,atrophy,M
+PT061_ENSS_hit_920_noise=BUS_snr=-2.1.wav,PT061,Atrophy,atrophy,M
+PT061_ENSS_lemon_915_noise=CAF_snr=3.0.wav,PT061,Atrophy,atrophy,M
+PT061_ENSS_peak_916_noise=CAF_snr=5.6.wav,PT061,Atrophy,atrophy,M
+PT087_ENSS_away_1067_noise=PED_snr=4.0.wav,PT087,Unilateral VF paralysis,paralysis_paresis,M
+PT087_ENSS_blue_1068_noise=STR_snr=9.6.wav,PT087,Unilateral VF paralysis,paralysis_paresis,M
+PT087_ENSS_eggs_1071_noise=BUS_snr=1.2.wav,PT087,Unilateral VF paralysis,paralysis_paresis,M
+PT087_ENSS_hit_1072_noise=CAF_snr=5.6.wav,PT087,Unilateral VF paralysis,paralysis_paresis,M
+PT087_ENSS_lemon_1073_noise=BUS_snr=-4.7.wav,PT087,Unilateral VF paralysis,paralysis_paresis,M
+PT087_ENSS_peak_1069_noise=STR_snr=7.1.wav,PT087,Unilateral VF paralysis,paralysis_paresis,M
+SJ5003_ENSS_away_1501_noise=STR_snr=-5.1.wav,SJ5003,N,healthy,F
+SJ5003_ENSS_blue_1505_noise=CAF_snr=2.7.wav,SJ5003,N,healthy,F
+SJ5003_ENSS_eggs_1503_noise=BUS_snr=3.3.wav,SJ5003,N,healthy,F
+SJ5003_ENSS_hit_1504_noise=CAF_snr=9.0.wav,SJ5003,N,healthy,F
+SJ5003_ENSS_lemon_1515_noise=BUS_snr=-2.9.wav,SJ5003,N,healthy,F
+SJ5003_ENSS_peak_1507_noise=STR_snr=5.5.wav,SJ5003,N,healthy,F
+SJ5017_ENSS_away_1580_noise=STR_snr=-4.3.wav,SJ5017,N,healthy,M
+SJ5017_ENSS_blue_1575_noise=PED_snr=-0.3.wav,SJ5017,N,healthy,M
+SJ5017_ENSS_eggs_1584_noise=STR_snr=-5.6.wav,SJ5017,N,healthy,M
+SJ5017_ENSS_hit_1576_noise=PED_snr=3.4.wav,SJ5017,N,healthy,M
+SJ5017_ENSS_lemon_1577_noise=CAF_snr=10.4.wav,SJ5017,N,healthy,M
+SJ5017_ENSS_peak_1581_noise=CAF_snr=7.5.wav,SJ5017,N,healthy,M
+SJ5019_ENSS_away_1588_noise=CAF_snr=-4.7.wav,SJ5019,N,healthy,M
+SJ5019_ENSS_blue_1590_noise=STR_snr=-5.6.wav,SJ5019,N,healthy,M
+SJ5019_ENSS_eggs_1591_noise=PED_snr=-0.6.wav,SJ5019,N,healthy,M
+SJ5019_ENSS_hit_1593_noise=CAF_snr=0.0.wav,SJ5019,N,healthy,M
+SJ5019_ENSS_lemon_1589_noise=CAF_snr=11.8.wav,SJ5019,N,healthy,M
+SJ5019_ENSS_peak_1594_noise=STR_snr=1.8.wav,SJ5019,N,healthy,M
+Sj30006_E_NSS_away_1642_noise=STR_snr=-5.1.wav,Sj30006,N,healthy,F
+Sj30006_E_NSS_blue_1643_noise=STR_snr=11.8.wav,Sj30006,N,healthy,F
+Sj30006_E_NSS_eggs_1644_noise=BUS_snr=7.6.wav,Sj30006,N,healthy,F
+Sj30006_E_NSS_hit_1645_noise=STR_snr=10.4.wav,Sj30006,N,healthy,F
+Sj30006_E_NSS_lemon_1646_noise=BUS_snr=4.4.wav,Sj30006,N,healthy,F
+Sj30006_E_NSS_peak_1648_noise=PED_snr=10.5.wav,Sj30006,N,healthy,F
+Sj4004_eNSS_away_1670_noise=STR_snr=-3.8.wav,Sj4004,N,healthy,F
+Sj4004_eNSS_blue_1664_noise=PED_snr=3.3.wav,Sj4004,N,healthy,F
+Sj4004_eNSS_eggs_1665_noise=STR_snr=-2.9.wav,Sj4004,N,healthy,F
+Sj4004_eNSS_hit_1669_noise=STR_snr=12.2.wav,Sj4004,N,healthy,F
+Sj4004_eNSS_lemon_1674_noise=PED_snr=1.9.wav,Sj4004,N,healthy,F
+Sj4004_eNSS_peak_1671_noise=STR_snr=1.4.wav,Sj4004,N,healthy,F
+Sj5001_ENSS_away_1696_noise=CAF_snr=13.9.wav,Sj5001,N,healthy,F
+Sj5001_ENSS_blue_1698_noise=PED_snr=10.7.wav,Sj5001,N,healthy,F
+Sj5001_ENSS_eggs_1700_noise=BUS_snr=8.8.wav,Sj5001,N,healthy,F
+Sj5001_ENSS_hit_1699_noise=BUS_snr=3.9.wav,Sj5001,N,healthy,F
+Sj5001_ENSS_lemon_1701_noise=PED_snr=-4.5.wav,Sj5001,N,healthy,F
+Sj5001_ENSS_peak_1702_noise=PED_snr=-5.1.wav,Sj5001,N,healthy,F
