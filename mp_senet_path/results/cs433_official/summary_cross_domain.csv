@@ -1,0 +1,9 @@
+dataset,system,n,estoi,pesqc2,fwssnr,si_sdr
+libri,stage1_s1b_metricgan_sisdr_cs433,500,0.8397,3.324,14.1586,13.9298
+libri,stage2_s2b_dynonly_mg_cs433,500,0.8428,3.3624,14.3409,14.0742
+libri,stage3_s3b_enroll_film_cs433_blind,500,0.8431,3.3608,14.3222,14.0862
+libri,stage3_s3b_enroll_film_cs433_matched,500,0.8423,3.3511,14.3178,14.072
+vbd,stage1_s1b_metricgan_sisdr_cs433,824,0.8857,3.7866,15.1948,12.2259
+vbd,stage2_s2b_dynonly_mg_cs433,824,0.8844,3.7301,15.0842,11.8304
+vbd,stage3_s3b_enroll_film_cs433_blind,824,0.885,3.7254,15.1389,12.1106
+vbd,stage3_s3b_enroll_film_cs433_matched,824,0.8855,3.7416,15.1918,12.2037

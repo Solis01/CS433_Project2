@@ -1,0 +1,15 @@
+system,label,all_si_sdr,healthy_si_sdr,path_si_sdr,gap_hp,gap_lo,gap_hi,path_estoi,path_pesqc2,path_fwssnr,healthy_estoi,healthy_pesqc2
+B0_noisy,B0 Noisy,3.806,3.531,4.08,-0.548,-2.603,1.532,0.5387,1.7317,6.6528,0.5233,1.411
+teammate_E0_Teacher,E0 Teacher (NCSN++M),9.219,11.379,7.059,4.32,-1.094,9.438,0.6643,2.1584,8.2267,0.7468,2.4369
+teammate_E1_FT,"E1 FT (NCSN++M, 3-seed)",13.121,14.1,12.141,1.96,-0.837,4.548,0.7468,2.5998,10.1529,0.7854,2.6672
+teammate_E2_KD025,E2 KD a=0.25 (3-seed),12.683,13.812,11.554,2.258,-0.86,5.184,0.7429,2.6361,10.0212,0.7833,2.705
+teammate_E2b_HealthyKD,E2b Healthy KD b=1 (3-seed),12.932,13.967,11.897,2.069,-0.832,4.764,0.7432,2.6105,10.1535,0.7834,2.6553
+teammate_C1_Curriculum,C1 FT+Curriculum (3-seed),13.154,14.133,12.176,1.958,-0.865,4.539,0.7509,2.633,10.2134,0.7868,2.6745
+teammate_A1_NoiseAug,A1 FT+NoiseAug (3-seed),13.194,14.218,12.171,2.047,-0.714,4.666,0.7516,2.6351,10.2113,0.7854,2.6956
+stage0_zeroshot_dns_cs433,stage0_zeroshot_dns_cs433,12.388,13.85,10.925,2.925,-0.595,6.405,0.7512,2.9936,12.2238,0.8218,3.1886
+stage0_zeroshot_vb_cs433,stage0_zeroshot_vb_cs433,5.984,7.359,4.608,2.75,-0.937,6.144,0.5825,2.2558,9.1644,0.6669,2.581
+stage1_s1b_metricgan_sisdr_cs433,stage1_s1b_metricgan_sisdr_cs433,13.777,14.81,12.743,2.068,-0.549,4.423,0.7882,3.216,14.122,0.8455,3.2147
+stage2_s2b_dynonly_mg_cs433,stage2_s2b_dynonly_mg_cs433,13.983,14.977,12.989,1.988,-0.588,4.288,0.7928,3.2501,14.3069,0.8483,3.2561
+stage3_s3b_enroll_film_cs433_blind,stage3_s3b_enroll_film_cs433_blind,14.022,15.027,13.018,2.008,-0.598,4.36,0.7932,3.2543,14.2797,0.8492,3.2569
+stage3_s3b_enroll_film_cs433_matched,stage3_s3b_enroll_film_cs433_matched,14.039,15.043,13.034,2.009,-0.601,4.354,0.7933,3.2541,14.264,0.8493,3.2644
+stage3_s3b_enroll_film_cs433_mismatched,stage3_s3b_enroll_film_cs433_mismatched,14.024,15.034,13.013,2.021,-0.586,4.358,0.7931,3.2477,14.2843,0.849,3.2599

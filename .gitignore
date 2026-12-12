@@ -1,18 +1,32 @@
 # 大文件：权重与音频不进仓库
 checkpoints/
+**/checkpoints/
 *.ckpt
 *.pt
+*.pth
 data/archives/
+**/data_cs433/
+**/datasets/
+**/outputs/
+**/logs/
+**/.logs/
+**/.venv/
+**/.venv_eval/
+**/.torch_extensions*/
+**/external/
 *.wav
 *.flac
 *.zip
+*.tar.gz
 storm-source.tar.gz
+chat_history.md
 
 # 杂项
 .DS_Store
 *.bak
 __pycache__/
 *.pyc
+.vscode/
 
 # 不需要进仓库的文档
 docs/experiment_design_v1_2026-12-09.md
