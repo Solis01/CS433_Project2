@@ -1,0 +1,58 @@
+{
+  "checkpoint": "/scratch/kuwang/CS433-Project/e2b-20261210/e2b-seed434/checkpoints/epoch-003.ckpt",
+  "split": "test",
+  "external_manifest": null,
+  "split_sha256": "6cb4218a30585348fc84ef6387d3d84189339f08cb2a4b7c4cc225024d21e25a",
+  "weights": "raw",
+  "smoke": false,
+  "groups": {
+    "all": {
+      "utterances": 264,
+      "speakers": 45,
+      "noisy": {
+        "pesqc2": 1.6053325998963732,
+        "estoi": 0.539731705916595,
+        "si_sdr": 4.041252876351215,
+        "fwssnr": 6.123758713835007
+      },
+      "enhanced": {
+        "pesqc2": 2.682345793102727,
+        "estoi": 0.7560550962930986,
+        "si_sdr": 13.369322333974228,
+        "fwssnr": 10.946838775145423
+      }
+    },
+    "healthy": {
+      "utterances": 96,
+      "speakers": 16,
+      "noisy": {
+        "pesqc2": 1.5215953215956688,
+        "estoi": 0.5704841716871348,
+        "si_sdr": 4.2623969144275025,
+        "fwssnr": 5.5537996429246315
+      },
+      "enhanced": {
+        "pesqc2": 2.84468836709857,
+        "estoi": 0.8121822759879583,
+        "si_sdr": 14.727363912683314,
+        "fwssnr": 11.979530656331901
+      }
+    },
+    "pathological": {
+      "utterances": 168,
+      "speakers": 29,
+      "noisy": {
+        "pesqc2": 1.6531824732110614,
+        "estoi": 0.5221588683334294,
+        "si_sdr": 3.914884854593336,
+        "fwssnr": 6.4494496114980775
+      },
+      "enhanced": {
+        "pesqc2": 2.589578607962245,
+        "estoi": 0.7239824221817502,
+        "si_sdr": 12.593298574711895,
+        "fwssnr": 10.356729128753148
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "lambda": 2.6847803749176364,
+  "kd_epoch_zero_loss": 8.958853721618652,
+  "weighted_kd_epoch_zero_loss": 2.239713430404663,
+  "ft_epoch_zero_squared_distance": 0.8342259394209751,
+  "pretrained_checkpoint": "/scratch/kuwang/CS433-Project/checkpoints/epoch=318-pesq=0.00.ckpt",
+  "ft_checkpoint": "/scratch/kuwang/CS433-Project/p0-20261209.kSc3D5/e1-seed433/checkpoints/epoch-000.ckpt",
+  "kd_metrics": "/scratch/kuwang/CS433-Project/p0-20261209.kSc3D5/e2-seed433/logs/version_0/metrics.csv"
+}

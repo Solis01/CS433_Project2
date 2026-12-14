@@ -1,0 +1,34 @@
+# Large artifacts: checkpoints, audio, datasets, environments, logs
+checkpoints/
+**/checkpoints/
+*.ckpt
+*.pt
+*.pth
+data/archives/
+**/data_cs433/
+**/datasets/
+**/outputs/
+**/logs/
+**/.logs/
+*.log
+**/.venv/
+**/.venv_eval/
+**/.torch_extensions*/
+**/external/
+*.wav
+*.flac
+*.zip
+*.tar.gz
+storm-source.tar.gz
+chat_history.md
+
+# OS / editor / Python caches
+.DS_Store
+*.bak
+__pycache__/
+*.pyc
+.vscode/
+
+# Internal draft/scratch docs
+docs/experiment_design_v1_*.md
+docs/group_message_*.md

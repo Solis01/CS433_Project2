@@ -1,0 +1,5 @@
+{"epoch": 0, "pool": 492, "unique": 492, "samples": 1230, "pool_min_teacher_si_sdr": 13.259, "pool_mean_teacher_si_sdr": 17.106, "drawn_min_teacher_si_sdr": 13.259}
+{"epoch": 1, "pool": 738, "unique": 738, "samples": 1230, "pool_min_teacher_si_sdr": 9.94, "pool_mean_teacher_si_sdr": 15.261, "drawn_min_teacher_si_sdr": 9.94}
+{"epoch": 2, "pool": 984, "unique": 984, "samples": 1230, "pool_min_teacher_si_sdr": 5.76, "pool_mean_teacher_si_sdr": 13.458, "drawn_min_teacher_si_sdr": 5.76}
+{"epoch": 3, "pool": 1230, "unique": 1230, "samples": 1230, "pool_min_teacher_si_sdr": -30.482, "pool_mean_teacher_si_sdr": 10.928, "drawn_min_teacher_si_sdr": -30.482}
+{"epoch": 4, "pool": 1230, "unique": 1230, "samples": 1230, "pool_min_teacher_si_sdr": -30.482, "pool_mean_teacher_si_sdr": 10.928, "drawn_min_teacher_si_sdr": -30.482}

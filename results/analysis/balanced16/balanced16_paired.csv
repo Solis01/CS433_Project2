@@ -1,0 +1,49 @@
+comparison,subset,metric,delta,ci_lo,ci_hi
+E1 FT − E0 Teacher,pathological,si_sdr,5.0821,2.4725,7.8505
+E1 FT − E0 Teacher,pathological,estoi,0.0825,0.0334,0.1449
+E1 FT − E0 Teacher,healthy,si_sdr,2.7217,1.0888,4.4898
+E1 FT − E0 Teacher,healthy,estoi,0.0387,0.0227,0.0552
+E2b healthy KD β=1 − E0 Teacher,pathological,si_sdr,4.8388,2.286,7.4549
+E2b healthy KD β=1 − E0 Teacher,pathological,estoi,0.0789,0.0329,0.1522
+E2b healthy KD β=1 − E0 Teacher,healthy,si_sdr,2.5882,1.1934,4.0766
+E2b healthy KD β=1 − E0 Teacher,healthy,estoi,0.0367,0.0231,0.0493
+E2 KD α=0.25 − E1 FT,pathological,si_sdr,-0.587,-0.9309,-0.2556
+E2 KD α=0.25 − E1 FT,pathological,estoi,-0.0039,-0.0085,0.0
+E2 KD α=0.25 − E1 FT,healthy,si_sdr,-0.2883,-0.7347,0.0833
+E2 KD α=0.25 − E1 FT,healthy,estoi,-0.0021,-0.0049,0.001
+KD α=0.10 − E1 FT,pathological,si_sdr,-0.1164,-0.1948,-0.0458
+KD α=0.10 − E1 FT,pathological,estoi,-0.0004,-0.0016,0.0005
+KD α=0.10 − E1 FT,healthy,si_sdr,-0.0678,-0.2072,0.0437
+KD α=0.10 − E1 FT,healthy,estoi,-0.0006,-0.0014,0.0002
+KD α=0.50 − E1 FT,pathological,si_sdr,-2.5739,-4.3764,-1.0928
+KD α=0.50 − E1 FT,pathological,estoi,-0.0277,-0.0534,-0.0104
+KD α=0.50 − E1 FT,healthy,si_sdr,-1.1684,-2.1216,-0.2356
+KD α=0.50 − E1 FT,healthy,estoi,-0.0145,-0.0222,-0.0059
+E1b L2-SP − E1 FT,pathological,si_sdr,-0.1445,-0.2066,-0.0869
+E1b L2-SP − E1 FT,pathological,estoi,-0.0052,-0.0073,-0.0032
+E1b L2-SP − E1 FT,healthy,si_sdr,-0.1629,-0.2622,-0.072
+E1b L2-SP − E1 FT,healthy,estoi,-0.0056,-0.0096,-0.0024
+E2b healthy KD β=1 − E1 FT,pathological,si_sdr,-0.2433,-0.5048,-0.0205
+E2b healthy KD β=1 − E1 FT,pathological,estoi,-0.0036,-0.0052,-0.002
+E2b healthy KD β=1 − E1 FT,healthy,si_sdr,-0.1335,-0.3939,0.158
+E2b healthy KD β=1 − E1 FT,healthy,estoi,-0.002,-0.0049,0.0011
+α=0.10+β=1 (exploratory) − E1 FT,pathological,si_sdr,-0.4154,-0.8211,-0.0956
+α=0.10+β=1 (exploratory) − E1 FT,pathological,estoi,-0.0049,-0.0085,-0.002
+α=0.10+β=1 (exploratory) − E1 FT,healthy,si_sdr,-0.1648,-0.5601,0.1933
+α=0.10+β=1 (exploratory) − E1 FT,healthy,estoi,-0.0021,-0.0056,0.002
+C1 FT+curriculum (exploratory) − E1 FT,pathological,si_sdr,0.0349,-0.0188,0.0774
+C1 FT+curriculum (exploratory) − E1 FT,pathological,estoi,0.0041,0.0013,0.0071
+C1 FT+curriculum (exploratory) − E1 FT,healthy,si_sdr,0.0331,0.0005,0.0652
+C1 FT+curriculum (exploratory) − E1 FT,healthy,estoi,0.0014,0.0001,0.0026
+C2 E2b+curriculum (exploratory) − E2b healthy KD β=1,pathological,si_sdr,-0.016,-0.0772,0.0373
+C2 E2b+curriculum (exploratory) − E2b healthy KD β=1,pathological,estoi,0.0007,-0.0016,0.0034
+C2 E2b+curriculum (exploratory) − E2b healthy KD β=1,healthy,si_sdr,0.0747,0.028,0.1294
+C2 E2b+curriculum (exploratory) − E2b healthy KD β=1,healthy,estoi,0.0013,0.0,0.0027
+A1 FT+noise aug (exploratory) − E1 FT,pathological,si_sdr,0.0301,-0.0173,0.083
+A1 FT+noise aug (exploratory) − E1 FT,pathological,estoi,0.0048,0.0012,0.0083
+A1 FT+noise aug (exploratory) − E1 FT,healthy,si_sdr,0.1173,0.0086,0.2475
+A1 FT+noise aug (exploratory) − E1 FT,healthy,estoi,-0.0,-0.003,0.003
+A2 E2b+noise aug (exploratory) − E2b healthy KD β=1,pathological,si_sdr,0.028,-0.0472,0.0741
+A2 E2b+noise aug (exploratory) − E2b healthy KD β=1,pathological,estoi,0.0039,0.0014,0.007
+A2 E2b+noise aug (exploratory) − E2b healthy KD β=1,healthy,si_sdr,0.143,-0.0591,0.3754
+A2 E2b+noise aug (exploratory) − E2b healthy KD β=1,healthy,estoi,0.0005,-0.0014,0.0025

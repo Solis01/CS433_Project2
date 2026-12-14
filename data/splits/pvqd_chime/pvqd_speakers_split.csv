@@ -1,0 +1,297 @@
+speaker_key_upper,gender,diagnosis,diag_group,age,split
+BL01,M,,healthy,46.0,train
+BL02,F,,healthy,76.0,train
+BL03,F,,healthy,88.0,train
+BL04,F,,healthy,42.0,test
+BL05,F,,healthy,75.0,train
+BL06,F,,healthy,65.0,val
+BL07,F,,healthy,24.0,train
+BL08,F,,healthy,27.0,train
+BL09,M,,healthy,70.0,train
+BL10,F,,healthy,21.0,train
+BL11,F,,healthy,77.0,train
+BL12,M,,healthy,68.0,train
+BL13,F,,healthy,63.0,train
+BL14,M,,healthy,34.0,test
+BL16,F,,healthy,65.0,train
+BL17,M,,healthy,55.0,train
+BL18,F,,healthy,49.0,train
+BL19,F,,healthy,47.0,test
+BL20,F,,healthy,71.0,train
+BL21,F,,healthy,74.0,test
+LA10001,F,N,healthy,24.0,train
+LA1001,F,N,healthy,60.0,test
+LA1002,F,N,healthy,33.0,train
+LA1003,M,N,healthy,28.0,train
+LA1005,F,Y,disorder_unspecified,20.0,train
+LA1009,M,Y,disorder_unspecified,67.0,train
+LA2001,M,N,healthy,31.0,val
+LA2004,F,Y,disorder_unspecified,65.0,train
+LA2007,F,Y,disorder_unspecified,35.0,train
+LA5003,F,Y,disorder_unspecified,44.0,val
+LA7003,F,Y,disorder_unspecified,80.0,train
+LA7004,F,Y,disorder_unspecified,62.0,train
+LA7005,F,Y,disorder_unspecified,52.0,train
+LA7006,F,Y,disorder_unspecified,78.0,train
+LA7007,F,Y,disorder_unspecified,54.0,val
+LA7008,F,Y,disorder_unspecified,46.0,test
+LA7009,F,Y,disorder_unspecified,56.0,train
+LA7011,F,Y,disorder_unspecified,27.0,train
+LA7012,F,N,healthy,25.0,train
+LA8001,F,Y,disorder_unspecified,47.0,test
+LA8002,M,Y,disorder_unspecified,40.0,train
+LA9002,F,Y,disorder_unspecified,16.0,train
+LA90026,M,Y,disorder_unspecified,22.0,train
+LA9003,F,N,healthy,27.0,train
+LA9004,F,Y,disorder_unspecified,59.0,test
+LA9006,F,Y,disorder_unspecified,18.0,train
+LA9007,F,Y,disorder_unspecified,30.0,train
+LA9008,M,Y,disorder_unspecified,56.0,train
+LA9009,F,Y,disorder_unspecified,20.0,val
+LA9010,M,Y,disorder_unspecified,56.0,test
+LA9011,M,N,healthy,22.0,val
+LA9012,F,N,healthy,27.0,test
+LA9013,F,N,healthy,29.0,val
+LA9014,F,N,healthy,32.0,train
+LA9015,M,N,healthy,24.0,train
+LA9016,F,N,healthy,21.0,train
+LA9017,F,N,healthy,18.0,train
+LA9018,F,N,healthy,24.0,train
+LA9019,F,N,healthy,42.0,train
+LA9020,F,N,healthy,18.0,train
+LA9021,M,N,healthy,24.0,train
+LA9022,M,N,healthy,25.0,test
+LA9023,F,N,healthy,21.0,train
+LA9024,F,N,healthy,22.0,train
+LA9025,M,N,healthy,25.0,train
+LA9026,M,Y,disorder_unspecified,22.0,val
+LA9027,F,Y,disorder_unspecified,36.0,train
+NYU1001,M,Vocal fold cyst,lesion_structural,23.0,test
+NYU1002,M,vocal fold parlysis (L),paralysis_paresis,86.0,train
+NYU1003,F,Vocal fold scar,lesion_structural,24.0,train
+NYU1004,M,Bilareral phonotraumatic Lesion,lesion_structural,55.0,train
+NYU1005,F,Phonotraumatic Lesion,lesion_structural,45.0,train
+NYU1006,M,Vocal Fold Paralysis,paralysis_paresis,60.0,train
+NYU1007,F,Vocal Fold Scar,lesion_structural,25.0,test
+NYU1008,F,Vocal Fold Edema,lesion_structural,59.0,train
+NYU1009,F,Vocal Fold Polyp,lesion_structural,32.0,train
+NYU1010,F,stenosis,other_disorder,56.0,train
+NYU1011,F,vocal fold nodules,lesion_structural,25.0,train
+NYU1012,F,Phonotraumatic Lesion,lesion_structural,25.0,train
+NYU1013,F,vocal fold lesions,lesion_structural,22.0,train
+NYU1014,F,Vocal fold scar,lesion_structural,51.0,train
+NYU1015,F,Atrophy,atrophy,52.0,train
+NYU1016,F,vocal fold polyp,lesion_structural,61.0,val
+NYU1017,M,vocal tremor,neurological,68.0,train
+NYU1018,F,atrophy,atrophy,80.0,train
+NYU1019,F,phonotrauma,lesion_structural,54.0,train
+NYU1020,M,vocal fold edema,lesion_structural,19.0,train
+NYU1022,M,VFParesis,paralysis_paresis,57.0,train
+NYU1023,M,Vfpaolyp,lesion_structural,28.0,test
+NYU1024,F,Vflesions,lesion_structural,42.0,train
+NYU1025,M,VFPAralysis,paralysis_paresis,56.0,train
+NYU1026,F,Vflesions,lesion_structural,55.0,test
+NYU1027,M,VFParesis,paralysis_paresis,37.0,val
+NYU1028,M,Vfscar,lesion_structural,38.0,val
+NYU1029,F,VFPAralysis,paralysis_paresis,55.0,train
+NYU1030,F,VFPolyp,lesion_structural,57.0,train
+PT001,M,Reinke's Edema,lesion_structural,61.0,val
+PT002,M,atrophy/hypomobility,atrophy,72.0,test
+PT003,F,MTD,MTD,24.0,test
+PT004,M,ulcerative laryngitis,other_disorder,74.0,val
+PT005,F,lesions,lesion_structural,58.0,train
+PT006,F,MTD,MTD,54.0,test
+PT007,F,vocal process granulomas,lesion_structural,36.0,train
+PT008,F,Reinke's Edema,lesion_structural,71.0,test
+PT009,M,"Laryngeal stenosis, bilateral VF paralysis",other_disorder,49.0,train
+PT010,F,"MTD, unilateral VF paralysis",MTD,72.0,train
+PT011,F,lesions,lesion_structural,39.0,train
+PT012,F,MTD,MTD,38.0,train
+PT013,F,MTD,MTD,61.0,test
+PT014,F,Reinke's Edema,lesion_structural,65.0,train
+PT015,F,lesions,lesion_structural,75.0,val
+PT016,F,PVFM,MTD,64.0,train
+PT017,F,MTD,MTD,64.0,train
+PT018,M,Bilateral VF paresis,paralysis_paresis,30.0,val
+PT019,M,lesions,lesion_structural,81.0,train
+PT020,F,"Unilateral VF paralysis, atrophy",paralysis_paresis,80.0,val
+PT022,F,"atrophy, unilateral Vf paralysis",atrophy,67.0,train
+PT023,M,"Parkinson's disease, atrophy",neurological,70.0,test
+PT024,M,Parkinson's disease,neurological,65.0,train
+PT025,F,MTD,MTD,66.0,test
+PT026,F,Unilateral VF paralysis,paralysis_paresis,41.0,train
+PT027,F,Unilateral VF paralysis,paralysis_paresis,35.0,test
+PT028,M,Unilateral VF paralysis,paralysis_paresis,76.0,train
+PT029,F,atrophy,atrophy,77.0,train
+PT030,M,Leukoplakia,lesion_structural,42.0,train
+PT031,M,Unilateral VF paralysis,paralysis_paresis,68.0,train
+PT032,F,MTD,MTD,46.0,train
+PT033,F,"Unilateral VF paralysis, atrophy",paralysis_paresis,90.0,train
+PT034,F,"Unilateral VF paralysis, atrophy",paralysis_paresis,80.0,val
+PT036,F,Tremor,neurological,64.0,train
+PT037,M,Unilateral VF paralysis,paralysis_paresis,79.0,train
+PT038,F,Unilateral VF paralysis,paralysis_paresis,59.0,train
+PT039,M,Atrophy,atrophy,93.0,val
+PT040,F,MTD,MTD,17.0,train
+PT041,F,MTD,MTD,68.0,train
+PT042,F,MTD,MTD,57.0,train
+PT043,F,MTD,MTD,43.0,val
+PT044,F,MTD,MTD,57.0,val
+PT045,M,MTD,MTD,56.0,train
+PT046,F,Unilateral VF paralysis,paralysis_paresis,65.0,train
+PT047,F,Unilateral VF paralysis,paralysis_paresis,78.0,train
+PT048,M,Unilateral VF paralysis,paralysis_paresis,27.0,test
+PT049,M,Glottic Cancer,other_disorder,84.0,train
+PT050,M,lesions,lesion_structural,78.0,train
+PT051,F,lesions,lesion_structural,71.0,train
+PT052,F,MTD,MTD,15.0,train
+PT053,F,MTD,MTD,47.0,train
+PT054,F,Unilateral VF paralysis,paralysis_paresis,61.0,train
+PT055,F,lesions,lesion_structural,70.0,train
+PT056,M,Unilateral VF paralysis,paralysis_paresis,68.0,train
+PT057,F,"Atrophy, MTD",atrophy,69.0,train
+PT058,F,"Atrophy, MTD",atrophy,70.0,val
+PT060,M,Parkinson's disease,neurological,75.0,train
+PT061,M,Atrophy,atrophy,58.0,test
+PT062,M,Atrophy,atrophy,65.0,train
+PT063,M,Leukoplakia,lesion_structural,55.0,train
+PT064,M,vocal process granulomas,lesion_structural,56.0,train
+PT065,M,Unilateral VF paralysis,paralysis_paresis,57.0,val
+PT066,M,lesions,lesion_structural,72.0,train
+PT067,M,lesions,lesion_structural,50.0,train
+PT068,M,MTD,MTD,37.0,train
+PT069,M,MTD,MTD,25.0,train
+PT070,F,Laryngeal granuloma,lesion_structural,37.0,val
+PT071,M,lesions,lesion_structural,59.0,train
+PT072,F,Polyp,lesion_structural,16.0,train
+PT073,F,Unilateral VF paralysis,paralysis_paresis,47.0,train
+PT074,F,Candida laryngitis,other_disorder,51.0,train
+PT075,F,MTD,MTD,25.0,val
+PT076,F,MTD,MTD,42.0,train
+PT077,F,"Unilateral VF paralysis, Reinke's edema",paralysis_paresis,68.0,train
+PT078,F,MTD,MTD,54.0,train
+PT079,F,Vocal fold scar,lesion_structural,64.0,train
+PT080,M,Reinke's edema,lesion_structural,62.0,train
+PT081,M,Unilateral Vf paralysis,paralysis_paresis,74.0,train
+PT082,F,ulcerative laryngitis,other_disorder,69.0,train
+PT083,F,MTD,MTD,41.0,train
+PT084,M,Bilateral VF paralysis,paralysis_paresis,19.0,train
+PT085,M,MTD,MTD,29.0,train
+PT086,F,Atrophy,atrophy,65.0,val
+PT087,M,Unilateral VF paralysis,paralysis_paresis,83.0,test
+PT088,M,Unilateral VF paralysis,paralysis_paresis,73.0,val
+PT089,M,"Parkinson's disease, unliateral VF paralysis",neurological,71.0,val
+PT090,M,MTD,MTD,26.0,test
+PT091,F,lesions,lesion_structural,35.0,test
+PT092,M,atrophy,atrophy,74.0,train
+PT093,M,"MTD, atrophy",MTD,63.0,train
+PT094,M,Unilateral VF paralysis,paralysis_paresis,59.0,train
+PT095,M,"MTD, lesions",MTD,24.0,train
+PT096,M,MTD,MTD,45.0,train
+PT097,F,MTD,MTD,46.0,train
+PT098,M,MTD,MTD,48.0,val
+PT099,F,MTD,MTD,15.0,train
+PT100,F,Unilateral VF paralysis,paralysis_paresis,61.0,train
+PT101,F,MTD,MTD,14.0,train
+PT102,M,Unilateral VF paralysis,paralysis_paresis,19.0,test
+PT103,F,"Unilateral  VF paralysis, atrophy",paralysis_paresis,72.0,train
+PT104,M,Unilateral VF paralysis,paralysis_paresis,77.0,train
+PT106,M,"Unilateral VF paralysis, atrophy",paralysis_paresis,75.0,train
+PT107,M,Atrophy,atrophy,73.0,train
+PT108,M,VF carcinoma,other_disorder,87.0,train
+PT109,F,lesions,lesion_structural,55.0,test
+PT110,F,MTD,MTD,49.0,train
+PT111,F,Goiter,other_disorder,39.0,train
+PT112,F,Essential tremor,neurological,66.0,train
+PT113,M,atrophy,atrophy,62.0,train
+PT114,F,lesions,lesion_structural,46.0,val
+PT115,F,lesions,lesion_structural,34.0,train
+PT116,F,atrophy,atrophy,81.0,test
+PT117,F,Adductor spasmodic dysphonia,neurological,71.0,train
+PT118,M,Unilateral VF paralysis,paralysis_paresis,58.0,test
+PT119,F,atrophy,atrophy,71.0,train
+PT120,F,lesions,lesion_structural,55.0,train
+PT121,M,Unilateral VF paralysis,paralysis_paresis,75.0,train
+PT122,F,MTD,MTD,61.0,train
+PT123,F,Chronic cough,other_disorder,59.0,test
+PT124,F,MTD,MTD,48.0,val
+PT125,F,Adductor spasmodic dysphonia,neurological,63.0,train
+PT126,F,Adductor spasmodic dysphonia,neurological,89.0,val
+PT127,F,Unilateral VF paralysis,paralysis_paresis,74.0,test
+PT128,M,MTD,MTD,35.0,val
+PT129,M,"Atrophy, MTD",atrophy,70.0,train
+PT130,F,Adductor spasmodic dysphonia,neurological,84.0,test
+PT131,M,lesions,lesion_structural,48.0,val
+PT132,M,atrophy,atrophy,72.0,train
+PT133,F,MTD,MTD,59.0,train
+PT134,M,MTD,MTD,19.0,train
+PT135,F,"MTD, atrophy",MTD,69.0,train
+PT136,M,Unilateral VF paralysis,paralysis_paresis,65.0,train
+PT137,M,MTD,MTD,27.0,test
+SJ1001,M,N,healthy,41.0,train
+SJ1002,M,N,healthy,77.0,train
+SJ1003,F,N,healthy,64.0,train
+SJ1004,F,N,healthy,69.0,train
+SJ2001,F,N,healthy,69.0,test
+SJ2002,F,N,healthy,21.0,train
+SJ2003,F,N,healthy,18.0,train
+SJ2004,F,N,healthy,22.0,train
+SJ2005,F,N,healthy,21.0,train
+SJ2006,F,N,healthy,62.0,val
+SJ2007,F,N,healthy,23.0,train
+SJ2008,F,N,healthy,59.0,train
+SJ2009,M,N,healthy,21.0,train
+SJ2010,F,N,healthy,57.0,test
+SJ2011,F,N,healthy,59.0,train
+SJ2012,F,N,healthy,21.0,val
+SJ2013,F,N,healthy,21.0,train
+SJ2014,F,N,healthy,21.0,val
+SJ2015,F,N,healthy,21.0,train
+SJ2016,F,N,healthy,21.0,train
+SJ2017,F,N,healthy,22.0,train
+SJ30001,F,N,healthy,26.0,train
+SJ30002,F,N,healthy,20.0,train
+SJ30003,F,N,healthy,21.0,train
+SJ30004,F,N,healthy,20.0,train
+SJ30005,F,N,healthy,20.0,train
+SJ30006,F,N,healthy,18.0,test
+SJ30007,F,N,healthy,19.0,train
+SJ30008,F,N,healthy,18.0,train
+SJ4001,F,N,healthy,21.0,train
+SJ4002,M,N,healthy,20.0,train
+SJ4003,F,N,healthy,53.0,train
+SJ4004,F,N,healthy,21.0,test
+SJ4005,M,N,healthy,51.0,train
+SJ4006,F,N,healthy,21.0,train
+SJ4007,M,N,healthy,21.0,train
+SJ4008,F,N,healthy,19.0,val
+SJ4009,F,N,healthy,21.0,train
+SJ5001,F,N,healthy,20.0,test
+SJ5002,F,N,healthy,20.0,train
+SJ5003,F,N,healthy,20.0,test
+SJ5004,F,N,healthy,21.0,val
+SJ5005,F,N,healthy,21.0,val
+SJ5006,M,N,healthy,24.0,val
+SJ5007,F,N,healthy,20.0,train
+SJ5008,F,N,healthy,22.0,train
+SJ5009,F,N,healthy,63.0,val
+SJ5010,F,N,healthy,20.0,train
+SJ5011,F,N,healthy,20.0,val
+SJ5012,F,N,healthy,20.0,val
+SJ5014,F,N,healthy,21.0,train
+SJ5015,M,N,healthy,21.0,val
+SJ5016,M,N,healthy,20.0,train
+SJ5017,M,N,healthy,25.0,test
+SJ5018,M,N,healthy,21.0,train
+SJ5019,M,N,healthy,21.0,test
+SJ5020,F,N,healthy,52.0,train
+SJ5021,F,N,healthy,37.0,train
+SJ6001,F,N,healthy,19.0,train
+SJ6002,M,N,healthy,18.0,train
+SJ6003,F,N,healthy,21.0,train
+SJ6004,F,N,healthy,83.0,train
+SJ6005,M,N,healthy,58.0,train
+SJ6006,F,N,healthy,17.0,val
+SJ6007,F,N,healthy,17.0,test
+SJ6008,F,N,healthy,17.0,train
+SJ7001,F,N,healthy,21.0,train

@@ -1,0 +1,141 @@
+{
+  "two_way_libri_only": {
+    "all": {
+      "n": 264,
+      "mean_gamma": 0.9487,
+      "frac_ge_05": 0.9621,
+      "frac_gt_095": 0.8636
+    },
+    "bal16_healthy_F": {
+      "n": 24,
+      "mean_gamma": 0.9991,
+      "frac_ge_05": 1.0,
+      "frac_gt_095": 1.0
+    },
+    "bal16_healthy_M": {
+      "n": 24,
+      "mean_gamma": 0.9396,
+      "frac_ge_05": 0.9583,
+      "frac_gt_095": 0.75
+    },
+    "bal16_pathological_F": {
+      "n": 24,
+      "mean_gamma": 0.9989,
+      "frac_ge_05": 1.0,
+      "frac_gt_095": 1.0
+    },
+    "bal16_pathological_M": {
+      "n": 24,
+      "mean_gamma": 0.919,
+      "frac_ge_05": 0.9583,
+      "frac_gt_095": 0.7917
+    },
+    "status_healthy": {
+      "n": 96,
+      "mean_gamma": 0.9617,
+      "frac_ge_05": 0.9688,
+      "frac_gt_095": 0.8646
+    },
+    "status_pathological": {
+      "n": 168,
+      "mean_gamma": 0.9413,
+      "frac_ge_05": 0.9583,
+      "frac_gt_095": 0.8631
+    }
+  },
+  "two_way_multi_healthy": {
+    "all": {
+      "n": 264,
+      "mean_gamma": 0.9248,
+      "frac_ge_05": 0.947,
+      "frac_gt_095": 0.7765
+    },
+    "bal16_healthy_F": {
+      "n": 24,
+      "mean_gamma": 0.9967,
+      "frac_ge_05": 1.0,
+      "frac_gt_095": 1.0
+    },
+    "bal16_healthy_M": {
+      "n": 24,
+      "mean_gamma": 0.9608,
+      "frac_ge_05": 1.0,
+      "frac_gt_095": 0.7083
+    },
+    "bal16_pathological_F": {
+      "n": 24,
+      "mean_gamma": 0.9413,
+      "frac_ge_05": 0.9583,
+      "frac_gt_095": 0.875
+    },
+    "bal16_pathological_M": {
+      "n": 24,
+      "mean_gamma": 0.9592,
+      "frac_ge_05": 1.0,
+      "frac_gt_095": 0.7917
+    },
+    "status_healthy": {
+      "n": 96,
+      "mean_gamma": 0.9779,
+      "frac_ge_05": 1.0,
+      "frac_gt_095": 0.8438
+    },
+    "status_pathological": {
+      "n": 168,
+      "mean_gamma": 0.8944,
+      "frac_ge_05": 0.9167,
+      "frac_gt_095": 0.7381
+    }
+  },
+  "three_way_router": {
+    "all": {
+      "n": 264,
+      "pred_b1": 7,
+      "pred_vbd_moe": 1,
+      "pred_pvqd": 256,
+      "rate_pvqd": 0.9697
+    },
+    "bal16_healthy_F": {
+      "n": 24,
+      "pred_b1": 0,
+      "pred_vbd_moe": 0,
+      "pred_pvqd": 24,
+      "rate_pvqd": 1.0
+    },
+    "bal16_healthy_M": {
+      "n": 24,
+      "pred_b1": 0,
+      "pred_vbd_moe": 0,
+      "pred_pvqd": 24,
+      "rate_pvqd": 1.0
+    },
+    "bal16_pathological_F": {
+      "n": 24,
+      "pred_b1": 0,
+      "pred_vbd_moe": 0,
+      "pred_pvqd": 24,
+      "rate_pvqd": 1.0
+    },
+    "bal16_pathological_M": {
+      "n": 24,
+      "pred_b1": 0,
+      "pred_vbd_moe": 0,
+      "pred_pvqd": 24,
+      "rate_pvqd": 1.0
+    },
+    "status_healthy": {
+      "n": 96,
+      "pred_b1": 1,
+      "pred_vbd_moe": 0,
+      "pred_pvqd": 95,
+      "rate_pvqd": 0.9896
+    },
+    "status_pathological": {
+      "n": 168,
+      "pred_b1": 6,
+      "pred_vbd_moe": 1,
+      "pred_pvqd": 161,
+      "rate_pvqd": 0.9583
+    }
+  }
+}

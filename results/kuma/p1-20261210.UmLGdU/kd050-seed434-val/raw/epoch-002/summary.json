@@ -1,0 +1,45 @@
+{
+  "checkpoint": "/scratch/kuwang/CS433-Project/p1-20261210.UmLGdU/kd050-seed434/checkpoints/epoch-002.ckpt",
+  "split": "val",
+  "split_sha256": "8176241ee29d224fd7cf6e16be2c87e80f773de5d58cf5eefc17ad9301f58dee",
+  "weights": "raw",
+  "smoke": false,
+  "groups": {
+    "all": {
+      "utterances": 269,
+      "speakers": 45,
+      "noisy": {
+        "estoi": 0.4927970798431424,
+        "si_sdr": 2.9673615552449544
+      },
+      "enhanced": {
+        "estoi": 0.7050613351504885,
+        "si_sdr": 11.578088893942631
+      }
+    },
+    "healthy": {
+      "utterances": 96,
+      "speakers": 16,
+      "noisy": {
+        "estoi": 0.4926179538400246,
+        "si_sdr": 2.150960467829365
+      },
+      "enhanced": {
+        "estoi": 0.7483637301522943,
+        "si_sdr": 12.058272245591782
+      }
+    },
+    "pathological": {
+      "utterances": 173,
+      "speakers": 29,
+      "noisy": {
+        "estoi": 0.4928964792437165,
+        "si_sdr": 3.4203933725391544
+      },
+      "enhanced": {
+        "estoi": 0.6810322604674055,
+        "si_sdr": 11.311628768172005
+      }
+    }
+  }
+}
