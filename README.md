@@ -1,7 +1,10 @@
 # Adapting Speech Enhancement to Dysphonic Voices without Forgetting Healthy Speech
 
-EPFL CS-433 Machine Learning, Project 2 (ML4Science, with the Idiap Research Institute)
-Authors: *Author 1, Author 2, Author 3*
+EPFL CS-433 Machine Learning, Project 2 · ML4Science project with the [Idiap Research Institute](https://www.idiap.ch/)
+
+**Authors:** Yiming Gao (yiming.gao@epfl.ch), Kunyang Wang (kunyang.wang@epfl.ch), Ziyi Wang (zi.wang@epfl.ch)
+
+**Supervised by:** [Mingchi Hou](https://www.idiap.ch/en/people/mingchi-hou-2032) (Idiap Research Institute)
 
 <p align="center"><img src="figures/fig1_overview.png" width="100%" alt="Overview: the task (help dysphonic patients without forgetting healthy speech) and the three adaptation tracks"></p>
 
@@ -150,3 +153,7 @@ Base models (not redistributed here):
 | [yxlu-0102/MP-SENet](https://github.com/yxlu-0102/MP-SENet) | MIT | cloned into `mp_senet_path/external/` (not in git), used by Track C | wrapped in `mp_senet_path/src/model_wrapper.py`, which also fixes an attention-axis (`batch_first`) bug that breaks batched inference upstream |
 
 Datasets and methods are cited in the report. How we used AI tools is described in Appendix A of the report.
+
+## Acknowledgements
+
+We sincerely thank [Mingchi Hou](https://www.idiap.ch/en/people/mingchi-hou-2032) (Idiap Research Institute) for her guidance throughout this project: for her help in formulating the experimental plan, her suggestions on models and datasets, and her careful review of the final report.
