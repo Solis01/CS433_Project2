@@ -1,70 +1,84 @@
-# `mp_senet_path` — Voice-Conditioned MP-SENet (Magnitude-Phase Decoupling + Dynamic CHiME-3 Augmentation + Voice-FiLM)
+# Track C: a compact Conformer (MP-SENet) with voice conditioning
 
-This module implements **Voice-Conditioned MP-SENet** (`2.26M–2.66M` parameters, roughly `1/10` the size of `NCSN++M`), a lightweight magnitude-phase decoupled speech enhancement architecture tailored for low-resource pathological speech. Evaluated on the shared `seed=433` split under the four official metrics (`ESTOI`, `PESQC2`, `pysepm.fwSNRseg`, `SI-SDR`), it achieves the strongest overall pathological and perceptual scores across all tracks.
+This track adapts MP-SENet, a 2.26M-parameter network built from Conformer blocks. It estimates the magnitude and the phase of the clean spectrogram in two parallel decoders, and it is about a tenth the size of the StoRM U-Net used in Tracks A and B. We start from the public checkpoint pretrained on DNS-2020 data and go through three stages, each adding one change (Section 3.3 of the report):
 
-## Progressive Architecture & Training Stages
+| Stage | Run | What changes | Report |
+|---|---|---|---|
+| 0 | `stage0_zeroshot_dns`, `stage0_zeroshot_vb` | pretrained checkpoints, no adaptation (DNS in Table 1, VBD in the appendix) | Table 1, Table 7 |
+| 1 | `stage1_s1b_metricgan_sisdr_cs433` | full fine-tuning on the 1,230 PVQD training clips | Table 1 |
+| 2 | `stage2_s2b_dynonly_mg_cs433` | + noise re-mixing: clips are mixed again on the fly with the nine CHiME-3 training sessions, and 15% of the fixed mixtures are kept | Table 1 |
+| 3B | `stage3_s3b_enroll_film_cs433` | + voice conditioning: a 0.4M-parameter encoder combines the noisy input with a ≈2 s recording of a *different* sentence by the same speaker into a vector that scales and shifts the Conformer features (FiLM) | Table 1, Table 8 |
 
-1. **Stage 0 (Zero-shot baseline)**: Fixes the upstream `MP-SENet` `batch_first=False` axis-alignment bug (`src/model_wrapper.py`) for safe batched training/inference and evaluates official `g_best_dns` and `g_best_vb` checkpoints zero-shot on `CS433 test`.
-2. **Stage 1 (`S1B`, Pure Architecture Comparison)**: Fine-tunes `g_best_dns` strictly on the static `1,230` `PVQD-CHiME train` pairs with a composite loss (power-compressed magnitude + wrapped phase + complex + `valid_len`-masked time-domain `SI-SDR` + MetricGAN). Using only `2.26M` parameters, it outperforms 27.34M `E1 FT` on pathological speech by **`+0.64 dB` SI-SDR / `+0.65` PESQC2 / `+0.053` ESTOI**.
-3. **Stage 2 (`S2B_DynOnly`, Online Dynamic CHiME-3 Augmentation)**: Mixes the same `1,230` clean training utterances online (`SNR ~ U[-6, 14] dB`) strictly with the 9 `tr`-exclusive CHiME-3 `CH5` background noise sessions (zero `cv/tt` noise or speaker leakage), adding **`+0.20 dB`** on pathological speech (`p = 9.8e-20`).
-4. **Stage 3B (`Voice-Conditioned MP-SENet`, Clinical 3s Enrollment & Blind FiLM)**: Attaches a 12-channel clinical dysphonia feature branch + dual-stem `VoiceProbe` + zero-initialized bounded `FiLM` (`+399.7k` params, `2.66M` total). A single unified model operates in both **Blind** mode and **Matched 3s Enrollment** mode (using a strictly different sentence from the same speaker, with graceful blind fallback for single-utterance speakers like `PT123`), reaching **`14.38 dB`** overall and **`13.60 dB` SI-SDR / `0.7817` ESTOI / `3.257` PESQC2 / `14.25` fwSSNR** on pathological speech, winning all 8/8 diagnosis categories.
+**Losses.** Stages 1–3 use the MP-SENet losses (magnitude, phase, complex spectrum, STFT consistency and the MetricGAN discriminator, which predicts PESQ) plus a time-domain L1 term and a negative SI-SDR term. The weights are in Appendix B of the report.
 
-## Directory Layout
+**Voice encoder (Stage 3B).** It computes 12 voice-quality features (cepstral peak prominence, sub-band energy ratios, spectral tilt, flatness and flux) and combines them with a small 2D CNN. The FiLM layers start at zero, so training begins from the Stage 2 model. The voice recording is dropped in 25% of training steps, so the same model also runs without one ("blind" mode). The one test speaker with a single clip (`PT123`) always runs blind.
+
+**Interpreting the results.** Fine-tuning this Conformer gives the best patient scores in the report (13.37 dB at Stage 1, 13.60 dB at Stage 3B). We cannot attribute the gain over the U-Net to the architecture alone, because the two models also differ in pretraining data, losses and training schedule. Noise re-mixing adds 0.20 dB. Voice conditioning adds only 0.03 dB, and using the speaker's own recording beats running blind by 0.01 dB, which is too small to matter in practice.
+
+## Code
 
 ```text
 mp_senet_path/
 ├── src/
-│   ├── paths.py                   # Portable paths (override via env vars or --manifest)
-│   ├── audio_utils.py             # 16 kHz I/O, unit-RMS normalization, zero-delay hop padding
-│   ├── model_wrapper.py           # Axis-matched batch_first=True MPNet + BF16/SDPA guards + FiLM hooks
-│   ├── datasets.py                # Static manifest dataset with strict speaker-disjoint checks
-│   ├── losses.py                  # Composite acoustic loss (valid_len-masked SI-SDR) + MetricGAN
-│   ├── dynamic_aug.py             # Online dynamic CHiME-3 tr-only noise mixing
-│   ├── voice_probe.py             # 12-dim clinical dysphonia probe + zero-init bounded FiLM
-│   └── enroll_dataset.py          # Different-sentence speaker enrollment + single-utt blind fallback
+│   ├── model_wrapper.py   loads upstream MP-SENet; fixes its attention-axis (batch_first) bug; FiLM hooks
+│   ├── losses.py          training losses (SI-SDR term masked to the true signal length)
+│   ├── datasets.py        PVQD manifest dataset with speaker-disjointness checks
+│   ├── dynamic_aug.py     noise re-mixing with the CHiME-3 training sessions
+│   ├── voice_probe.py     voice-quality features, encoder and FiLM layers (Stage 3B)
+│   ├── enroll_dataset.py  picks the ≈2 s recording (32,000 samples) from a different sentence of the same speaker
+│   ├── audio_utils.py     16 kHz I/O, RMS normalisation with exact gain restoration
+│   └── paths.py           all data paths (can be overridden by environment variables)
 ├── scripts/
-│   ├── build_cs433_manifest.py    # Generates local pvqd_manifest_cs433.csv from ../data/splits/pvqd_chime/
-│   ├── train_stage{1,2,3}.py      # Stage 1 / 2 / 3 training entry points
-│   ├── infer_mpsenet.py           # Stage 0 / 1 / 2 whole-utterance inference
-│   ├── infer_stage3.py            # Stage 3 Matched / Blind / Mismatched inference
-│   └── eval_cs433_official.py     # Official 4-metric evaluator + balanced16 + Bootstrap CIs
-├── jobs/                          # EPFL Kuma SLURM scripts (stage{0,1,2,3}_cs433.sbatch, support SMOKE=1)
-├── tests/                         # Login-node CPU unit tests (including test_cs433_cpu.py)
-├── results/cs433_official/        # Official 4-metric CSVs, balanced16, and Bootstrap CIs
-│   ├── summary_report.md          # MP-SENet CS433 summary + paired Bootstrap CIs vs KD baselines
-│   ├── summary_pvqd_pathological.csv
-│   ├── summary_pvqd_healthy.csv
-│   ├── summary_balanced16.csv
-│   ├── summary_diag_groups.csv
-│   └── paired_ci_summary.csv
-├── activate_mpsenet.sh            # Kuma compute-node environment activation script
-└── requirements-mpsenet-lock.txt  # Locked Python 3.10 dependency list
+│   ├── build_cs433_manifest.py   PVQD manifest for the shared split (../data/splits/pvqd_chime)
+│   ├── train_stage{1,2,3}.py     training
+│   ├── infer_mpsenet.py          inference for Stages 0–2
+│   ├── infer_stage3.py           inference for Stage 3B (--enroll_mode matched | blind | mismatched)
+│   └── eval_cs433_official.py    four metrics and summaries
+├── jobs/stage{0,1,2,3}_cs433.sbatch   one SLURM job per stage (train, infer, score); SMOKE=1 for a short check
+├── tests/                             CPU tests (no GPU needed)
+└── results/cs433_official/            per-clip scores and summaries
 ```
 
-## Setup & Reproduction
+## Setup
 
-1. **Clone upstream `MP-SENet` backbone and checkpoints** (excluded from Git due to nested `.git` and binary weights):
+1. **Upstream model and checkpoints.** These are not in git:
    ```bash
-   cd mp_senet_path
-   mkdir -p external
    git clone https://github.com/yxlu-0102/MP-SENet.git external/MP-SENet
+   git -C external/MP-SENet checkout 89932cf     # the commit we used
    ```
-   Ensure `external/MP-SENet/best_ckpt/{config.json,g_best_dns,g_best_vb}` are present.
-
-2. **Create the virtual environment, build the local manifest, and run CPU unit tests**:
+   `external/MP-SENet/best_ckpt/` must contain `config.json`, `g_best_dns` and `g_best_vb`.
+2. **Environment.** Use Python 3.10 with [`requirements-mpsenet-lock.txt`](requirements-mpsenet-lock.txt). `activate_mpsenet.sh` loads the Kuma modules and activates `.venv`.
    ```bash
    uv venv --python 3.10 .venv
    uv pip install --python .venv/bin/python -r requirements-mpsenet-lock.txt
-   .venv/bin/python scripts/build_cs433_manifest.py --pvqd_audio_dir <path/to/pvqd_enh_chime/audio/tt>
-   OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python tests/test_cs433_cpu.py
    ```
-
-3. **Submit stages sequentially on EPFL Kuma `mig24gb`** (all jobs support `SMOKE=1`):
+   Scoring uses the metric environment of the root README (`requirements-eval.txt`). The jobs expect it at `../moe_lora_storm/.venv_eval`; set `EVAL_PY` to use another one.
+3. **Data.** Track C reuses the data prepared for Track B. The VBD and Libri-CHiME3 manifests and the CHiME-3 backgrounds are read from `../moe_lora_storm/datasets/` (see [`../moe_lora_storm/README.md`](../moe_lora_storm/README.md); paths can be overridden in `src/paths.py`). Only the PVQD manifest is built here:
    ```bash
-   sbatch jobs/stage0_cs433.sbatch          # ~5 min  Zero-shot baselines
-   sbatch jobs/stage1_cs433.sbatch          # ~50 min Stage 1 static fine-tuning (can run in parallel with Stage 2)
-   sbatch jobs/stage2_cs433.sbatch          # ~75 min Stage 2 pure dynamic CHiME-3 mixing
-   sbatch jobs/stage3_cs433.sbatch          # ~55 min Stage 3B Voice-FiLM (depends on Stage 2)
+   .venv/bin/python scripts/build_cs433_manifest.py --pvqd_audio_dir <pvqd_enh_chime/audio/tt>
+   OMP_NUM_THREADS=1 .venv/bin/python tests/test_cs433_cpu.py      # CPU check of the split pipeline
    ```
 
-See [`results/cs433_official/summary_report.md`](results/cs433_official/summary_report.md) and [`../docs/report/ym_report_en.md`](../docs/report/ym_report_en.md) for complete tables and statistical tests.
+## Reproduction (EPFL Kuma, `mig24gb` partition)
+
+Run the stages in order. Stage 3B starts from the Stage 2 checkpoint.
+
+```bash
+sbatch jobs/stage0_cs433.sbatch     # ~5 min   pretrained checkpoints, no training
+sbatch jobs/stage1_cs433.sbatch     # ~50 min  full fine-tuning
+sbatch jobs/stage2_cs433.sbatch     # ~75 min  + noise re-mixing
+sbatch jobs/stage3_cs433.sbatch     # ~55 min  + voice conditioning (scored matched, blind and mismatched)
+```
+
+Training seed: 433. The selected checkpoint of each stage is `checkpoints/<run>/best_combo.pt`: the epoch with the highest validation score, SI-SDR + 5 × PESQ.
+
+**Using our checkpoints instead of training.** Our three trained models are in [`../weights/C_conformer_mpsenet/`](../weights/README.md). For example:
+
+```bash
+python scripts/infer_stage3.py --ckpt ../weights/C_conformer_mpsenet/stage3b_voice_conditioning/best_combo.pt \
+    --manifest data_cs433/pvqd_manifest_cs433.csv --split tt --enroll_mode matched --enhanced_dir <out dir>
+```
+
+## Results
+
+`results/cs433_official/` holds the per-clip scores on PVQD test (`pvqd/`), VBD test (`vbd/`) and Libri-CHiME3 test (`libri/`). Next to them are summaries by health status, by diagnosis, on the balanced 16-speaker subset, and across domains. The `summary_report.md` and `paired_ci_summary.csv` files use *clip-level* paired tests. The report uses speaker-level tests (root README, "Evaluation protocol").

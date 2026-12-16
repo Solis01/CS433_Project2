@@ -2,6 +2,8 @@
 
 Dec 11, 2026 · @Kunyang
 
+> **Status.** These are the working notes of Track A, written during the project. The PDF report is authoritative where the two differ. The confidence intervals here come from `scripts/report_test.py`, a speaker bootstrap with 1,000 draws. The report uses 10,000 draws, so its intervals differ slightly, for example [2.69, 4.66] instead of [2.72, 4.61] for E1 vs. E0.
+
 ## Summary
 
 Plain fine-tuning (FT) gives the best pathological-speech enhancement; knowledge distillation (KD) on PVQD does not beat it. KD applied to healthy speech (E2b) keeps the teacher's out-of-domain performance at a cost of only 0.19 dB SI-SDR on pathological speech.

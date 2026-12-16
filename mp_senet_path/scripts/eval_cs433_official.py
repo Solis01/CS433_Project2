@@ -4,8 +4,8 @@ Official 4-Metric Evaluator & Team-Aligned Reporter for CS433_Project2 (seed=433
 Must be invoked with an evaluation Python environment containing `pystoi`, `pesqc2`, and `pysepm`:
     PYTHONPATH="" "$EVAL_PY" scripts/eval_cs433_official.py ...
 
-Exact 4 supervisor-spec metrics (100% identical to CS433_Project2/scripts/evaluate.py
-and storm/scripts/eval_official_metrics.py):
+The 4 metrics, computed as in scripts/evaluate.py (Track A) and
+moe_lora_storm/scripts/eval_cs433_official.py (Track B):
   1. ESTOI  : pystoi.stoi(clean, enh, 16000, extended=True)
   2. PESQC2 : pesqc2.pesq(16000, clean, enh, 'wb')
   3. fwSSNR : pysepm.fwSNRseg(clean, enh, 16000)

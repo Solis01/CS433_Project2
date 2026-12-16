@@ -22,6 +22,12 @@ data/archives/
 storm-source.tar.gz
 chat_history.md
 
+# Exceptions: small release checkpoints (Tracks B and C, < 12 MB each) are versioned in weights/;
+# the full set, including Track A, is on Google Drive (see README.md, "Checkpoints").
+!weights/**/*.pt
+# Lightning metrics of the Track A runs are kept as results, although other logs/ folders are ignored.
+!results/kuma/**/logs/
+
 # OS / editor / Python caches
 .DS_Store
 *.bak
