@@ -45,8 +45,8 @@ def test_dataset_disjointness_and_normalization():
     cv_ds = StaticManifestDataset(manifest, split="cv", segment_size=32000, is_train=False)
     tt_rows = load_manifest_rows(manifest, "tt")
 
-    assert len(tr_ds) == 1234
-    assert len(cv_ds) == 265
+    assert len(tr_ds) == 1230  # shared split, data/splits/pvqd_chime
+    assert len(cv_ds) == 269
     assert_speaker_disjoint(tr_ds.rows, cv_ds.rows, "tr", "cv")
     assert_speaker_disjoint(tr_ds.rows, tt_rows, "tr", "tt")
     assert_speaker_disjoint(cv_ds.rows, tt_rows, "cv", "tt")

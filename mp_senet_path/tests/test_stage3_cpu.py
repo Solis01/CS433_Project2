@@ -1,7 +1,7 @@
 """
 Stage 3 lightweight CPU unit tests (OMP_NUM_THREADS=1):
   1. PVQD sentence-ID parser & zero-leakage different-sentence enrollment pairing across
-     all tr/cv/tt splits (264/264 tt & 265/265 cv matched, 0 same-sentence leakage,
+     all tr/cv/tt splits (263/264 tt & 269/269 cv matched, 0 same-sentence leakage,
      mismatched always picks a different speaker).
   2. Differentiable clinical voice features (CPP-proxy, 6 subbands, flatness/tilt/flux):
      exact shape [B, 12, T], finite values & finite gradients even on near-silent inputs.
@@ -48,7 +48,8 @@ def test_enrollment_pairing_zero_leakage():
     assert extract_sentence_id("BL08_ENSS_away_42_noise=CAF_snr=-1.8.wav") == "away"
     assert extract_sentence_id("Sj30001_E_NSS_blue_1615_noise=STR_snr=6.3.wav") == "blue"
 
-    for sp, exp_min_ratio in (("tr", 0.99), ("cv", 1.0), ("tt", 1.0)):
+    # tt: the single-clip speaker PT123 has no other sentence and falls back to blind mode (263/264).
+    for sp, exp_min_ratio in (("tr", 0.99), ("cv", 1.0), ("tt", 263 / 264)):
         rows = load_manifest_rows(manifest, sp)
         m_map = build_deterministic_eval_enroll_map(rows, enroll_mode="matched", seed=42)
         n_ok = 0
