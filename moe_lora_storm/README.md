@@ -32,15 +32,17 @@ All Track B runs were trained once, with training seed 42 (`SEED` in the jobs). 
 
 1. **Environment.** Python 3.8 from [`../requirements-kuma-lock.txt`](../requirements-kuma-lock.txt) in `.venv`, plus the metric environment from [`../requirements-eval.txt`](../requirements-eval.txt) in `.venv_eval`. `activate_storm.sh` loads the Kuma modules and activates `.venv`. `jobs/build_storm.sbatch` compiles StoRM's two CUDA operators once.
 2. **Base model.** Put the pretrained `wsj0_chime3_ncsnppm.ckpt` in `checkpoints/` (source and sha256 in the root README).
-3. **Data**, in `datasets/` (paths are the script defaults):
+3. **Data**, in `datasets/` (paths are the script defaults; the sources and licences are in the root README, "Data"). Build Libri-CHiME3 before training `EXP08` or `EXP07C` (and Track C's Stages 2 and 3B): noise re-mixing reads its nine CHiME-3 training sessions from `datasets/libri_chime3/build_stats.json`, which `prepare_libri_chime3.py` writes.
 
 | Data | How |
 |---|---|
-| PVQD-CHiME (`pvqd_enh_chime`) | `python scripts/prepare_pvqd_cs433.py` builds `datasets/pvqd_split_cs433/` and `pvqd_manifest_cs433.csv` from `../data/splits/pvqd_chime/` |
-| VoiceBank-DEMAND, 16 kHz | `sbatch jobs/prepare_vbd_16k.sbatch` (`scripts/prepare_vbd_16k.py`). It reads the 16 kHz parquet release of VBD from Hugging Face in `datasets/vbd_raw/hf_16k/data/` and keeps p226 and p287 for validation. |
-| Libri-CHiME3 | `python scripts/prepare_libri_chime3.py` mixes LibriSpeech with CHiME-3 background noise. It builds training and validation sets for the router and a 500-clip test set from 40 unseen test-clean speakers. |
-| CHiME-3 backgrounds | `datasets/chime3_noise_raw/CHiME3/data/audio/16kHz/backgrounds/`. Noise re-mixing uses only the nine training sessions. |
+| PVQD-CHiME (`pvqd_enh_chime`) | Download the mixtures (root README, "Data") so that `datasets/pvqd_enh_chime_original/audio/tt/` contains their `clean/` and `noisy/` folders, or pass `--audio_dir <pvqd_enh_chime/audio/tt>`. `python scripts/prepare_pvqd_cs433.py` then builds `datasets/pvqd_split_cs433/` and `datasets/pvqd_manifest_cs433.csv` from the split in `../data/splits/pvqd_chime/`. |
+| CHiME-3 backgrounds | `hf download chimechallenge/chime3-background-noise --repo-type dataset --local-dir datasets/chime3_noise_raw` puts the 102 recordings (17 sessions × 6 channels) in `datasets/chime3_noise_raw/CHiME3/data/audio/16kHz/backgrounds/`. |
+| Libri-CHiME3 | Extract LibriSpeech `dev-clean.tar.gz` and `test-clean.tar.gz` ([OpenSLR 12](https://www.openslr.org/12)) into `datasets/librispeech_raw/`, which gives `datasets/librispeech_raw/LibriSpeech/{dev-clean,test-clean}/`. `python scripts/prepare_libri_chime3.py` then mixes them with the CHiME-3 backgrounds: 40 `dev-clean` speakers give the router's training and validation sets, and 40 unseen `test-clean` speakers give the 500-clip test set. The three sets use disjoint noise sessions; the training sessions, listed in `datasets/libri_chime3/build_stats.json`, are the nine used for noise re-mixing here and in Track C. |
+| VoiceBank-DEMAND, 16 kHz | (1) `hf download JacobLinCool/VoiceBank-DEMAND-16k --repo-type dataset --local-dir datasets/vbd_raw/hf_16k` puts the parquet files in `datasets/vbd_raw/hf_16k/data/`. (2) Put `log_trainset_28spk.txt` and `log_testset.txt` from the official `logfiles.zip` ([Edinburgh DataShare](https://doi.org/10.7488/ds/2117)) in `datasets/vbd_raw/logfiles/`. (3) On the login node, create the small environment that the job uses: `uv venv datasets/vbd_raw/.venv_prep && uv pip install --python datasets/vbd_raw/.venv_prep/bin/python pyarrow soundfile scipy`. (4) `sbatch jobs/prepare_vbd_16k.sbatch` (`scripts/prepare_vbd_16k.py`) writes `datasets/vbd_16k/` and `datasets/vbd_manifest.csv`, with p226 and p287 as validation speakers. |
 | WavLM features (EXP07C only) | `python scripts/exp07_extract_wavlm_cache.py` (run once with `--download_only` on a node with internet access) |
+
+`hf` is the Hugging Face command-line tool (`pip install -U huggingface_hub`).
 
 ## Reproduction (EPFL Kuma, `mig24gb` partition)
 

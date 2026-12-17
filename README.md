@@ -48,7 +48,7 @@ Report Table 1. *Patients*: 168 test clips from 29 unseen dysphonic speakers. *H
 
 ‡ Uses VBD *training* audio (never its test speakers). § The Conformer's pretraining data include VCTK speech, the source of VBD.
 
-ΔVBD is always computed against the pretrained U-Net *scored in the same pipeline*: Track A resamples the 48 kHz VBD audio on the fly (pretrained U-Net: 14.17 dB), while Tracks B and C read stored 16 kHz files (14.73 dB). Absolute VBD scores from different tracks should not be compared.
+ΔVBD is always computed against the pretrained U-Net *scored in the same pipeline*: Track A resamples the official 48 kHz VBD audio on the fly (pretrained U-Net: 14.17 dB), while Tracks B and C read a 16 kHz release of VBD from Hugging Face (14.73 dB; see [Data](#data)). The noisy-input row uses the pipeline of Tracks B and C; in Track A's pipeline it would be −5.72 dB. Absolute VBD scores from different tracks should not be compared.
 
 <p align="center"><img src="figures/fig2_tradeoff_clean.png" width="520" alt="Patient SI-SDR versus change in VBD SI-SDR for every system"></p>
 
@@ -107,15 +107,19 @@ The StoRM U-Net compiles two small CUDA operators on first use, so `gcc` and `cu
 
 ## Data
 
-No audio is included in this repository.
+No audio is included in this repository. Every corpus can be downloaded from the source below; each track's README says where to put it.
 
 | Corpus | Role | Source |
 |---|---|---|
-| PVQD (Walden, *J. Voice* 2022) | clinical speech: dysphonic speakers and healthy controls | noisy mixtures (`pvqd_enh_chime`, 1,763 clips) provided by the host lab |
-| CHiME-3 background noise | noise of the PVQD mixtures and of noise re-mixing (9 training sessions only) | [LDC2017S24](https://catalog.ldc.upenn.edu/LDC2017S24) |
-| VoiceBank-DEMAND | healthy benchmark; healthy training audio for `E2b` and the router | [Edinburgh DataShare 10283/2791](https://datashare.ed.ac.uk/handle/10283/2791) |
-| LibriSpeech test-clean | healthy speech for Libri-CHiME3 and Libri+WHAM! | [OpenSLR 12](https://www.openslr.org/12) |
+| PVQD-CHiME (`pvqd_enh_chime`, 1,763 clean/noisy pairs, 16 kHz) | the clinical clips of all three splits (see below) | **[Google Drive: `pvqd_enh_chime`](https://drive.google.com/drive/folders/1an_SX9I2ID7VW4hmjFQkZDYScRIP8f5Z?usp=sharing)**, made by the host lab |
+| PVQD (Walden, *J. Voice* 2022) | original recordings of these clips: dysphonic speakers and healthy controls | [The Voice Foundation](https://voicefoundation.org/health-science/videos-education/pvqd/), [Mendeley Data, version 1](https://data.mendeley.com/datasets/9dz247gnyb/1) (CC BY 4.0) |
+| CHiME-3 background noise | noise of the PVQD-CHiME mixtures, of noise re-mixing (9 training sessions only) and of Libri-CHiME3 | [CHiME Challenge](https://www.chimechallenge.org/datasets/chime3noise); files on Hugging Face: [`chimechallenge/chime3-background-noise`](https://huggingface.co/datasets/chimechallenge/chime3-background-noise) (CC BY 4.0) |
+| VoiceBank-DEMAND, 48 kHz (Track A) | healthy benchmark; healthy training audio for `E2b` | the official release on [Edinburgh DataShare](https://doi.org/10.7488/ds/2117): `{clean,noisy}_trainset_28spk_wav.zip` and `{clean,noisy}_testset_wav.zip` |
+| VoiceBank-DEMAND, 16 kHz (Tracks B and C) | healthy benchmark; training audio of the router and its VBD expert (Track B) | [Hugging Face: `JacobLinCool/VoiceBank-DEMAND-16k`](https://huggingface.co/datasets/JacobLinCool/VoiceBank-DEMAND-16k) (CC BY 4.0): the same 11,572 training and 824 test clips at 16 kHz. Also needs `logfiles.zip` (noise type and SNR of each clip) from the official release. |
+| LibriSpeech dev-clean and test-clean | healthy speech: dev-clean for the router's training and validation sets (Libri-CHiME3), test-clean for the Libri-CHiME3 and Libri+WHAM! test sets | [OpenSLR 12](https://www.openslr.org/12) |
 | WHAM! noise | noise of the held-out Libri+WHAM! set (Track A, appendix) | [wham.whisper.ai](http://wham.whisper.ai/) |
+
+**PVQD-CHiME.** The host lab cut the six CAPE-V sentences out of the PVQD recordings, resampled them to 16 kHz and mixed each clip once with CHiME-3 background noise (bus, café, pedestrian area, street) at an SNR drawn uniformly from −6 to 14 dB. `log_stats.txt` in the Drive folder lists the mixing parameters. The segmentation and mixing scripts are not part of this repository. Each file name contains the noise type and the SNR drawn for that clip, for example `BL01_ENSS_away_0_noise=CAF_snr=2.2.wav`, and the split CSVs list these exact names. Mixing PVQD again would give other SNRs and other names, so use the files from the Drive folder. Place the folder so that its `audio/tt/` (with `clean/` and `noisy/`) is at `moe_lora_storm/datasets/pvqd_enh_chime_original/audio/tt/`: this is the default path of Tracks B and C, and Track A takes the path as an argument. `Ratings Spreadsheets/Demographics.xlsx` is part of the PVQD release and is needed only to regenerate the split.
 
 **Split.** [`data/splits/pvqd_chime/`](data/splits/pvqd_chime/README.md) fixes one speaker-disjoint split for the whole team, stratified by diagnosis and gender with seed 433: 206 speakers / 1,230 clips for training, 45 / 269 for validation, 45 / 264 for test. It can be regenerated with `scripts/data/make_pvqd_split.py`. The scripts that build the derived sets (VBD at 16 kHz, Libri-CHiME3, Libri+WHAM!) are listed in the README of the track that uses them.
 
@@ -136,7 +140,7 @@ Base models (not redistributed here):
 | Track C | MP-SENet `g_best_dns` (`g_best_vb` for the appendix) | `best_ckpt/` of [yxlu-0102/MP-SENet](https://github.com/yxlu-0102/MP-SENet), commit `89932cf` |
 | Track B, `EXP07C` (appendix) | WavLM-Base | downloaded by `moe_lora_storm/scripts/exp07_extract_wavlm_cache.py` |
 
-## Evaluation
+## Evaluation protocol
 
 **Metrics.** All tracks use the same four metrics: SI-SDR (mean-centred), wideband PESQ (`pesqc2`, ITU-T P.862.2), ESTOI (`pystoi`, `extended=True`) and fwSSNR (`pysepm.fwSNRseg`). Each track has its own copy of the scoring code (`scripts/evaluate.py`, `moe_lora_storm/scripts/eval_cs433_official.py`, `mp_senet_path/scripts/eval_cs433_official.py`). On the 264 noisy test inputs, the copies agree to within 1e-4 dB SI-SDR and exactly in PESQ.
 

@@ -53,7 +53,7 @@ mp_senet_path/
    uv pip install --python .venv/bin/python -r requirements-mpsenet-lock.txt
    ```
    Scoring uses the metric environment of the root README (`requirements-eval.txt`). The jobs expect it at `../moe_lora_storm/.venv_eval`; set `EVAL_PY` to use another one.
-3. **Data.** Track C reuses the data prepared for Track B. The VBD and Libri-CHiME3 manifests and the CHiME-3 backgrounds are read from `../moe_lora_storm/datasets/` (see [`../moe_lora_storm/README.md`](../moe_lora_storm/README.md); paths can be overridden in `src/paths.py`). Only the PVQD manifest is built here:
+3. **Data.** Track C reuses the data prepared for Track B. The VBD and Libri-CHiME3 manifests, the CHiME-3 backgrounds and the list of the nine CHiME-3 training sessions used for noise re-mixing (`libri_chime3/build_stats.json`) are read from `../moe_lora_storm/datasets/` (see [`../moe_lora_storm/README.md`](../moe_lora_storm/README.md); paths can be overridden in `src/paths.py`). Only the PVQD manifest is built here. `<pvqd_enh_chime/audio/tt>` is the `audio/tt/` folder of the downloaded mixtures (root README, "Data"); without `--pvqd_audio_dir`, the script reads `../moe_lora_storm/datasets/pvqd_enh_chime_original/audio/tt/`, where Track B expects them:
    ```bash
    .venv/bin/python scripts/build_cs433_manifest.py --pvqd_audio_dir <pvqd_enh_chime/audio/tt>
    OMP_NUM_THREADS=1 .venv/bin/python tests/test_cs433_cpu.py      # CPU check of the split pipeline
