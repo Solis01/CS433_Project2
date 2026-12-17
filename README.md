@@ -6,6 +6,8 @@ EPFL CS-433 Machine Learning, Project 2 · ML4Science project with the [Idiap Re
 
 **Supervised by:** [Mingchi Hou](https://www.idiap.ch/en/people/mingchi-hou-2032) (Idiap Research Institute)
 
+**Report:** [`report/report.pdf`](report/report.pdf)
+
 <p align="center"><img src="figures/fig1_overview.png" width="100%" alt="Overview: the task (help dysphonic patients without forgetting healthy speech) and the three adaptation tracks"></p>
 
 Speech enhancement models are trained on healthy speech, and they work worse for people with voice disorders (dysphonia). Fine-tuning on a small clinical corpus closes much of this gap, but the model then gets worse on the healthy speech it was built for. We built one speaker-disjoint benchmark and used it to compare three ways of adapting a pretrained enhancer. Each method is scored on two things: its **gain on unseen patients** and its **loss on healthy speech** (forgetting).
@@ -72,6 +74,7 @@ All report figures are in [`figures/`](figures/) (PDF and PNG). The run IDs are 
 
 ```text
 CS433_Project2/
+├── report/report.pdf            final report
 ├── data/splits/pvqd_chime/      speaker-disjoint PVQD split shared by all tracks (seed 433)
 ├── figures/                     figures of the report
 ├── weights/                     small released checkpoints, Tracks B and C (36 MB)
@@ -81,7 +84,7 @@ CS433_Project2/
 ├── results/analysis/balanced16/ gender-balanced 16-speaker test subset (appendix)
 ├── moe_lora_storm/              Track B: StoRM copy + LoRA / router code, jobs, results
 ├── mp_senet_path/               Track C: MP-SENet wrapper, training stages, jobs, tests, results
-├── docs/report/                 working notes of the tracks (the report takes precedence)
+├── docs/report/                 working notes of the tracks (report/report.pdf takes precedence)
 ├── requirements-kuma-lock.txt   environment for Tracks A and B
 └── requirements-eval.txt        environment for the metrics
 ```
